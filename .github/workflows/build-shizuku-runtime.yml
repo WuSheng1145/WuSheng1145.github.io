@@ -2,6 +2,9 @@ name: Build patched Live2D runtime
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/patch-live2d-widget.py"
 
 permissions:
   contents: write
