@@ -18,6 +18,14 @@ document.addEventListener('DOMContentLoaded', function() {
   toggle.style.cssText = 'position:fixed!important;right:4px!important;left:auto!important;top:auto!important;bottom:108px!important;z-index:99999!important;margin:0!important;';
   toggle.textContent = '收起';
   toggle.setAttribute('aria-controls', 'live2d-pets');
+
+  var modeToggle = document.createElement('button');
+  modeToggle.id = 'kanban-mode-toggle';
+  modeToggle.type = 'button';
+  modeToggle.className = 'kanban-toggle';
+  modeToggle.textContent = '切换 Shizuku';
+  modeToggle.setAttribute('aria-label', '切换看板娘');
+  modeToggle.style.cssText = 'position:fixed!important;right:4px!important;left:auto!important;top:auto!important;bottom:158px!important;z-index:99999!important;margin:0!important;';
   toggle.setAttribute('aria-pressed', 'false');
 
   var stage = document.createElement('div');
@@ -32,44 +40,28 @@ document.addEventListener('DOMContentLoaded', function() {
   stage.appendChild(canvas);
   document.body.appendChild(stage);
   document.body.appendChild(toggle);
+  document.body.appendChild(modeToggle);
 
-  function positionToggle() {
-    var mobile = window.matchMedia('(max-width: 640px)').matches;
-    toggle.style.setProperty('right', mobile ? '4px' : '4px', 'important');
-    toggle.style.setProperty('bottom', mobile ? '78px' : '108px', 'important');
-  }
-  positionToggle();
-  window.addEventListener('resize', positionToggle, { passive: true });
+  var currentMode = 'cats';
+  var shizukuLoaded = false;
+  var shizukuLoading = null;
 
-  toggle.addEventListener('click', function() {
-    hidden = !hidden;
-    toggle.textContent = hidden ? '显示' : '收起';
-    toggle.setAttribute('aria-pressed', String(hidden));
-    stage.style.display = hidden ? 'none' : 'block';
-  });
-
-  function loadScript(src) {
-    return new Promise(function(resolve, reject) {
-      var script = document.createElement('script');
-      script.src = src;
-      script.async = true;
-      script.onload = resolve;
-      script.onerror = function() { reject(new Error('Failed to load ' + src)); };
-      document.head.appendChild(script);
-    });
+  function setShizukuVisible(visible) {
+    var landlord = document.getElementById('landlord');
+    if (landlord) landlord.style.display = visible ? '' : 'none';
+    var shizukuCanvas = document.getElementById('live2dcanvas');
+    if (shizukuCanvas) shizukuCanvas.style.display = visible ? '' : 'none';
   }
 
-  function showFallback() {
-    stage.remove();
-    toggle.textContent = '看板娘暂不可用';
-    toggle.disabled = true;
-
-    loadScript('https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js')
+  function initShizuku() {
+    if (shizukuLoaded) return Promise.resolve();
+    if (shizukuLoading) return shizukuLoading;
+    shizukuLoading = loadScript('https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js')
       .then(function() {
         return loadScript('https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.0.min.js');
       })
       .then(function() {
-        if (!window.L2Dwidget) return;
+        if (!window.L2Dwidget) throw new Error('Shizuku runtime is unavailable');
         window.L2Dwidget.init({
           model: {
             jsonPath: 'https://cdn.jsdelivr.net/npm/live2d-widget-model-shizuku@1.0.5/assets/shizuku.model.json',
@@ -96,10 +88,72 @@ document.addEventListener('DOMContentLoaded', function() {
             }
           }
         });
+        shizukuLoaded = true;
+        window.setTimeout(function() {
+          setShizukuVisible(currentMode === 'shizuku');
+        }, 500);
       })
       .catch(function(error) {
+        shizukuLoading = null;
+        throw error;
+      });
+    return shizukuLoading;
+  }
+
+  modeToggle.addEventListener('click', function() {
+    if (currentMode === 'cats') {
+      initShizuku().then(function() {
+        currentMode = 'shizuku';
+        stage.style.display = 'none';
+        setShizukuVisible(true);
+        modeToggle.textContent = '切换猫咪';
+      }).catch(function(error) {
+        console.warn('[Live2D] Shizuku failed to load:', error);
+      });
+    } else {
+      currentMode = 'cats';
+      setShizukuVisible(false);
+      stage.style.display = hidden ? 'none' : 'block';
+      modeToggle.textContent = '切换 Shizuku';
+    }
+  });
+
+  function positionToggle() {
+    var mobile = window.matchMedia('(max-width: 640px)').matches;
+    toggle.style.setProperty('right', mobile ? '4px' : '4px', 'important');
+    toggle.style.setProperty('bottom', mobile ? '78px' : '108px', 'important');
+    modeToggle.style.setProperty('bottom', mobile ? '126px' : '158px', 'important');
+  }
+  positionToggle();
+  window.addEventListener('resize', positionToggle, { passive: true });
+
+  toggle.addEventListener('click', function() {
+    hidden = !hidden;
+    toggle.textContent = hidden ? '显示' : '收起';
+    toggle.setAttribute('aria-pressed', String(hidden));
+    stage.style.display = hidden ? 'none' : 'block';
+  });
+
+  function loadScript(src) {
+    return new Promise(function(resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = function() { reject(new Error('Failed to load ' + src)); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function showFallback() {
+    stage.remove();
+    toggle.disabled = true;
+    modeToggle.textContent = '使用 Shizuku';
+    modeToggle.addEventListener('click', function() {
+      initShizuku().catch(function(error) {
         console.warn('[Live2D] Shizuku fallback failed:', error);
       });
+    });
   }
 
   var assetBase = '{{ "/assets/live2d" | relative_url }}';
