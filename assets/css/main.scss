@@ -473,3 +473,78 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .page__content figure.highlight {
   border-color: #cfd8ce;
 }
+
+
+/* Dark editor-style code blocks, inspired by the supplied VS Code reference */
+.page__content div.highlighter-rouge,
+.page__content figure.highlight,
+.page__content .highlighter-rouge pre,
+.page__content figure.highlight pre,
+.retrospective-raw-template .highlighter-rouge,
+.retrospective-raw-template figure.highlight {
+  background: #111111 !important;
+  border-color: #292929 !important;
+}
+.page__content .highlighter-rouge pre,
+.page__content figure.highlight pre {
+  color: #d4d4d4 !important;
+  text-shadow: none !important;
+}
+.page__content .highlighter-rouge code,
+.page__content figure.highlight code {
+  color: #d4d4d4 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+/* Comments */
+.page__content .highlighter-rouge .c,
+.page__content .highlighter-rouge .cm,
+.page__content .highlighter-rouge .c1,
+.page__content .highlighter-rouge .cs,
+.page__content figure.highlight .c,
+.page__content figure.highlight .cm,
+.page__content figure.highlight .c1,
+.page__content figure.highlight .cs { color: #6a9955 !important; }
+/* Keywords and declarations */
+.page__content .highlighter-rouge .k,
+.page__content .highlighter-rouge .kd,
+.page__content .highlighter-rouge .kn,
+.page__content .highlighter-rouge .kr,
+.page__content .highlighter-rouge .kt,
+.page__content figure.highlight .k,
+.page__content figure.highlight .kd,
+.page__content figure.highlight .kn,
+.page__content figure.highlight .kr,
+.page__content figure.highlight .kt { color: #c586c0 !important; }
+/* Types, functions and identifiers */
+.page__content .highlighter-rouge .nc,
+.page__content .highlighter-rouge .nf,
+.page__content figure.highlight .nc,
+.page__content figure.highlight .nf { color: #dcdcaa !important; }
+/* Strings */
+.page__content .highlighter-rouge .s,
+.page__content .highlighter-rouge .s1,
+.page__content .highlighter-rouge .s2,
+.page__content .highlighter-rouge .sb,
+.page__content .highlighter-rouge .sc,
+.page__content .highlighter-rouge .sd,
+.page__content figure.highlight .s,
+.page__content figure.highlight .s1,
+.page__content figure.highlight .s2,
+.page__content figure.highlight .sb,
+.page__content figure.highlight .sc,
+.page__content figure.highlight .sd { color: #ce9178 !important; }
+/* Numbers and constants */
+.page__content .highlighter-rouge .m,
+.page__content .highlighter-rouge .mf,
+.page__content .highlighter-rouge .mi,
+.page__content .highlighter-rouge .mo,
+.page__content figure.highlight .m,
+.page__content figure.highlight .mf,
+.page__content figure.highlight .mi,
+.page__content figure.highlight .mo { color: #b5cea8 !important; }
+/* Operators and punctuation */
+.page__content .highlighter-rouge .o,
+.page__content .highlighter-rouge .ow,
+.page__content figure.highlight .o,
+.page__content figure.highlight .ow { color: #d4d4d4 !important; }
