@@ -1,0 +1,37 @@
+name: Build patched Live2D runtime
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/patch-live2d-widget.py"
+      - "scripts/build-shizuku-runtime.sh"
+      - ".github/workflows/build-shizuku-runtime.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+      - name: Build patched upstream runtime
+        run: bash scripts/build-shizuku-runtime.sh
+      - name: Commit generated runtime
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/live2d/runtime
+          if git diff --cached --quiet; then
+            echo "Runtime is already up to date."
+          else
+            git commit -m "Build patched Shizuku Live2D runtime"
+            git push
+          fi
