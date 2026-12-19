@@ -742,3 +742,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 .page__content .highlighter-rouge .err,
 .page__content figure.highlight .err { color: #f44747 !important; } /* errors */
+
+
+/* Separate identifiers such as cout from stream operators such as << */
+.page__content .highlighter-rouge .n,
+.page__content figure.highlight .n { color: #4fc1ff !important; }
+.page__content .highlighter-rouge .nb,
+.page__content figure.highlight .nb { color: #4fc1ff !important; }
+.page__content .highlighter-rouge .o,
+.page__content .highlighter-rouge .ow,
+.page__content figure.highlight .o,
+.page__content figure.highlight .ow { color: #f0f0f0 !important; }
