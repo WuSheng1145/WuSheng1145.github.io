@@ -753,3 +753,55 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .page__content .highlighter-rouge .ow,
 .page__content figure.highlight .o,
 .page__content figure.highlight .ow { color: #f0f0f0 !important; }
+
+
+/* Live2D companion */
+#live2dcanvas {
+  z-index: 30 !important;
+  max-width: 150px;
+  pointer-events: auto;
+}
+.kanban-toggle {
+  position: fixed;
+  z-index: 31;
+  right: 158px;
+  bottom: 14px;
+  padding: .42rem .72rem;
+  border: 1px solid #d8e0d5;
+  border-radius: 999px;
+  background: rgba(255, 254, 250, .94);
+  color: #286653;
+  box-shadow: 0 3px 12px rgba(32, 43, 42, .09);
+  font: 600 .72rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.kanban-toggle:hover {
+  transform: translateY(-2px);
+  border-color: #a9c5b4;
+  background: #fffefa;
+}
+.kanban-toggle:focus-visible {
+  outline: 2px solid #bd7657;
+  outline-offset: 3px;
+}
+.kanban-toggle:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+@media (max-width: 640px) {
+  #live2dcanvas {
+    width: 108px !important;
+    height: 216px !important;
+    max-width: 108px;
+  }
+  .kanban-toggle {
+    right: 112px;
+    bottom: 10px;
+    padding: .34rem .58rem;
+    font-size: .66rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanban-toggle { transition: none; }
+}
