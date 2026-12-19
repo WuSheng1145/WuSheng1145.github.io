@@ -370,3 +370,93 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .growth-intro { padding: 1.25rem; }
   .page__content { font-size: .96rem; }
 }
+
+
+/* Contest retrospective: readable editorial guide */
+.retrospective-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2.2rem;
+}
+.retrospective-step {
+  padding: 1.2rem 1.35rem;
+  border: 1px solid #e2e2d8;
+  border-top: 3px solid var(--accent);
+  background: #f8f7f2;
+}
+.retrospective-step p { margin: .55rem 0 0; font-size: .94rem; line-height: 1.8; }
+.retrospective-step strong { color: #286653; font-family: var(--serif); font-size: 1.05rem; }
+.retrospective-questions {
+  margin: 1.2rem 0 2rem;
+  padding: .35rem 1.25rem;
+  background: #f8f7f2;
+  border: 1px solid #e5e4da;
+}
+.retrospective-questions table,
+.retrospective-checklist table { margin: .6rem 0; font-size: .9rem; }
+.retrospective-questions th,
+.retrospective-checklist th {
+  color: #286653;
+  background: #e9eee8;
+}
+.retrospective-checklist {
+  margin: 1.2rem 0 1.8rem;
+  padding: 1.3rem 1.5rem;
+  border-left: 3px solid #286653;
+  background: #f8f7f2;
+}
+.retrospective-checklist > p strong { color: #286653; font-family: var(--serif); }
+.retrospective-checklist ul { margin-bottom: 1.2rem; }
+.retrospective-raw-template {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid #dcded5;
+  border-radius: 4px;
+  background: #f8f7f2;
+}
+.retrospective-raw-template summary {
+  padding: .9rem 1.2rem;
+  color: #286653;
+  cursor: pointer;
+  font-weight: 600;
+}
+.retrospective-raw-template[open] summary {
+  border-bottom: 1px solid #e2e2d8;
+}
+.retrospective-raw-template > p { margin: 1rem 1.2rem 0; font-size: .9rem; }
+.retrospective-raw-template .highlighter-rouge,
+.retrospective-raw-template figure.highlight {
+  margin: 1rem 1.2rem 1.2rem;
+  border: 1px solid #d7d9d2;
+  border-radius: 4px;
+  background: #eeefe9;
+}
+.page__content .highlighter-rouge pre,
+.page__content figure.highlight pre {
+  overflow-x: auto;
+  color: #26332f !important;
+  background: #eeefe9 !important;
+  font-size: .84rem;
+  line-height: 1.75;
+  tab-size: 2;
+}
+.page__content .highlighter-rouge code,
+.page__content figure.highlight code {
+  color: #26332f !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+.page__content .highlighter-rouge .c,
+.page__content figure.highlight .c { color: #78827b !important; }
+.page__content .highlighter-rouge .k,
+.page__content figure.highlight .k { color: #8a526b !important; }
+.page__content .highlighter-rouge .s,
+.page__content figure.highlight .s { color: #47745a !important; }
+
+@media (max-width: 640px) {
+  .retrospective-steps { grid-template-columns: 1fr; gap: .75rem; }
+  .retrospective-step { padding: 1rem 1.1rem; }
+  .retrospective-checklist { padding: 1rem; }
+  .retrospective-raw-template .highlighter-rouge,
+  .retrospective-raw-template figure.highlight { margin-right: .75rem; margin-left: .75rem; }
+}
