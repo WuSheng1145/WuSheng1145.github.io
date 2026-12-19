@@ -3,9 +3,11 @@ main:
     url: /
   - title: "题解归档"
     url: /year-archive/
+  - title: "成长记录"
+    url: /progress/
+  - title: "竞赛复盘"
+    url: /contests/
   - title: "分类"
     url: /categories/
-  - title: "标签"
-    url: /tags/
   - title: "关于"
     url: /about/
