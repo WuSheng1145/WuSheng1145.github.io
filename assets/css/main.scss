@@ -143,3 +143,55 @@ a:hover { color: #174c3c; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* OI growth hub */
+.growth-preview { margin: 0 0 1.5rem; padding: 1.8rem; border: 1px solid var(--line); border-radius: 7px; background: #eef3ee; }
+.growth-preview-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.2rem; }
+.growth-preview-heading .eyebrow { margin-bottom: .35rem; }
+.growth-preview-heading h2 { margin: 0; color: var(--ink); font-size: 1.65rem; letter-spacing: -.045em; }
+.growth-preview-grid { display: grid; grid-template-columns: .85fr 1.4fr 1fr; gap: 1.3rem; }
+.growth-preview-goal, .growth-preview-focus, .growth-preview-links { padding: 1rem; background: rgba(255,255,255,.72); border: 1px solid #dfe8df; border-radius: 5px; }
+.growth-preview-goal > span, .growth-preview-focus > span { display: block; color: var(--green); font: 700 .65rem var(--mono); letter-spacing: .09em; }
+.growth-preview-goal strong { display: block; margin: .55rem 0 .1rem; color: var(--ink); font-size: 2rem; letter-spacing: -.06em; }
+.growth-preview-goal small { color: var(--muted); font-size: .75rem; }
+.growth-preview-focus ul { margin: .55rem 0 0; padding-left: 1.1rem; color: #52615a; font-size: .82rem; }
+.growth-preview-links { display: flex; flex-direction: column; justify-content: center; gap: .7rem; }
+.growth-preview-links a { display: flex; justify-content: space-between; gap: .5rem; color: var(--green); font-size: .82rem; font-weight: 700; text-decoration: none; }
+.growth-intro { margin: 1rem 0 2rem; padding: 1.6rem 1.8rem; border: 1px solid #dce6dc; border-radius: 7px; background: #eef3ee; }
+.growth-kicker { color: var(--green); font: 700 .68rem var(--mono); letter-spacing: .1em; }
+.growth-intro h2 { margin: .55rem 0 .3rem !important; padding: 0 !important; border: 0 !important; font-size: 1.55rem; }
+.growth-intro p { margin: .25rem 0; }
+.growth-muted { color: var(--muted); font-size: .84rem; }
+.growth-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.2rem 0; }
+.growth-stat { padding: 1.2rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.growth-stat span, .growth-stat small { display: block; color: var(--muted); font-size: .78rem; }
+.growth-stat strong { display: block; margin: .45rem 0 .25rem; color: var(--green); font-size: 1.55rem; letter-spacing: -.04em; }
+.focus-list { display: grid; gap: .55rem; margin: 1rem 0; }
+.focus-item { display: flex; gap: .8rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+.focus-mark { color: var(--green); font-weight: 800; }
+.growth-timeline { margin: 1.5rem 0 2rem; border-left: 2px solid #cbdacf; }
+.timeline-item { position: relative; display: grid; grid-template-columns: 90px 1fr; gap: 1rem; padding: 0 0 1.6rem 1.4rem; }
+.timeline-item:before { position: absolute; top: .35rem; left: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); content: ""; }
+.timeline-item time { color: var(--green); font: .78rem var(--mono); }
+.timeline-type { color: #87928d; font: .68rem var(--mono); }
+.timeline-item h3 { margin: .2rem 0 !important; font-size: 1.02rem; }
+.timeline-item p { margin: 0; color: var(--muted); font-size: .88rem; }
+.contest-card { margin: 1.5rem 0 2rem; padding: 1.5rem 1.7rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+.contest-meta { display: flex; justify-content: space-between; color: var(--green); font: .72rem var(--mono); }
+.contest-card h2 { margin: .6rem 0 .4rem !important; padding: 0 !important; border: 0 !important; }
+.contest-summary { color: var(--muted); }
+.contest-card h3 { margin-top: 1.3rem !important; font-size: .95rem; }
+.contest-card li { font-size: .9rem; }
+@media (max-width: 800px) {
+  .growth-preview-grid { grid-template-columns: 1fr 1fr; }
+  .growth-preview-links { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .growth-preview { padding: 1.1rem; }
+  .growth-preview-heading { align-items: start; flex-direction: column; }
+  .growth-preview-grid, .growth-stats { grid-template-columns: 1fr; }
+  .growth-preview-links { grid-column: auto; }
+  .timeline-item { grid-template-columns: 1fr; gap: .2rem; }
+  .contest-card { padding: 1.1rem; }
+}
