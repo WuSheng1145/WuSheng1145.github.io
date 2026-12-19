@@ -78,12 +78,12 @@ document.addEventListener('DOMContentLoaded', function() {
   toggle.id = 'kanban-toggle';
   toggle.type = 'button';
   toggle.className = 'kanban-toggle';
-  toggle.textContent = '收起看板娘';
+  toggle.textContent = '收起';
   toggle.setAttribute('aria-controls', 'live2dcanvas');
   toggle.setAttribute('aria-pressed', 'false');
   toggle.addEventListener('click', function() {
     hidden = !hidden;
-    toggle.textContent = hidden ? '显示看板娘' : '收起看板娘';
+    toggle.textContent = hidden ? '显示' : '收起';
     toggle.setAttribute('aria-pressed', String(hidden));
     var canvas = document.getElementById('live2dcanvas');
     if (canvas) canvas.style.display = hidden ? 'none' : '';
