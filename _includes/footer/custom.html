@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!window.L2Dwidget) throw new Error('Shizuku runtime is unavailable');
         window.L2Dwidget.init({
           model: {
-            jsonPath: 'https://cdn.jsdelivr.net/gh/shiyuhuiya/shizuku@master/shizuku/live2d.json',
+            jsonPath: '{{ "/assets/live2d/shizuku/live2d.json" | relative_url }}',
             scale: 0.9,
             hHeadPos: 0.5,
             vHeadPos: 0.618
