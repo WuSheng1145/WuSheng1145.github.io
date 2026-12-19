@@ -765,19 +765,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   position: fixed;
   z-index: 31;
   right: 158px;
-  bottom: 14px;
-  padding: .42rem .72rem;
+  bottom: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  min-height: 48px;
+  padding: .32rem .24rem;
   border: 1px solid #d8e0d5;
   border-radius: 999px;
   background: rgba(255, 254, 250, .94);
   color: #286653;
   box-shadow: 0 3px 12px rgba(32, 43, 42, .09);
-  font: 600 .72rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 600 .62rem/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
   cursor: pointer;
   transition: background .2s, border-color .2s, transform .2s;
 }
 .kanban-toggle:hover {
-  transform: translateY(-2px);
+  transform: translateX(-2px);
   border-color: #a9c5b4;
   background: #fffefa;
 }
@@ -797,9 +804,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   }
   .kanban-toggle {
     right: 112px;
-    bottom: 10px;
-    padding: .34rem .58rem;
-    font-size: .66rem;
+    bottom: 82px;
+    min-width: 22px;
+    min-height: 42px;
+    padding: .28rem .2rem;
+    font-size: .58rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
