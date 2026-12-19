@@ -10,6 +10,6 @@ npm run build:prod
 DEST="$GITHUB_WORKSPACE/assets/live2d/runtime"
 mkdir -p "$DEST"
 cp lib/L2Dwidget.min.js "$DEST/"
-cp lib/L2Dwidget."*".min.js "$DEST/" 2>/dev/null || true
+cp lib/L2Dwidget.*.min.js "$DEST/" 2>/dev/null || true
 cp lib/manifest.json "$DEST/" 2>/dev/null || true
 cp LICENSE "$DEST/LICENSE" 2>/dev/null || true
