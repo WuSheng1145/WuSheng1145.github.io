@@ -47,22 +47,10 @@ document.addEventListener('DOMContentLoaded', function() {
   var shizukuLoading = null;
 
   function setShizukuVisible(visible) {
-    // L2Dwidget's configured container is #live2d-widget (not #landlord).
-    var widget = document.getElementById('live2d-widget');
+    var landlord = document.getElementById('landlord');
+    if (landlord) landlord.style.display = visible ? '' : 'none';
     var shizukuCanvas = document.getElementById('live2dcanvas');
-
-    if (widget) {
-      widget.style.setProperty('display', visible ? 'block' : 'none', 'important');
-      widget.style.setProperty('visibility', visible ? 'visible' : 'hidden', 'important');
-      widget.style.setProperty('opacity', visible ? '1' : '0', 'important');
-      widget.style.setProperty('z-index', '99998', 'important');
-      widget.style.setProperty('pointer-events', visible ? 'auto' : 'none', 'important');
-    }
-
-    if (shizukuCanvas) {
-      shizukuCanvas.style.setProperty('display', visible ? 'block' : 'none', 'important');
-      shizukuCanvas.style.setProperty('visibility', visible ? 'visible' : 'hidden', 'important');
-    }
+    if (shizukuCanvas) shizukuCanvas.style.display = visible ? '' : 'none';
   }
 
   function initShizuku() {
@@ -88,9 +76,14 @@ document.addEventListener('DOMContentLoaded', function() {
           },
           mobile: { show: true, scale: 0.48, motion: false },
           react: { opacityDefault: 0.92, opacityOnHover: 1 },
-          // Disable the legacy dialog plugin: its emitter registry does not
-          // recognize tap_body/tap_face and throws during widget initialization.
-          dialog: { enable: false }
+          dialog: {
+            enable: true,
+            script: {
+              every_idle_10s: '欢迎来到这里。今天也要把问题想清楚呀。',
+              tap_body: '诶？是在叫我吗？',
+              tap_face: '被发现啦……请多指教！'
+            }
+          }
         });
         shizukuLoaded = true;
         window.setTimeout(function() {
