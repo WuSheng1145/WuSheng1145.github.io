@@ -142,13 +142,25 @@ document.addEventListener('DOMContentLoaded', function() {
 
   modeToggle.addEventListener('click', function() {
     if (currentMode === 'cats') {
+      // Switch the UI state immediately; do not make the button wait for
+      // the asynchronous Shizuku runtime/model initialization.
+      currentMode = 'shizuku';
+      stage.style.display = 'none';
+      setShizukuVisible(shizukuLoaded);
+      modeToggle.textContent = '切换猫咪';
+
       initShizuku().then(function() {
-        currentMode = 'shizuku';
-        stage.style.display = 'none';
-        setShizukuVisible(true);
-        modeToggle.textContent = '切换猫咪';
+        // The user may have switched back to cats while Shizuku was loading.
+        if (currentMode === 'shizuku') setShizukuVisible(true);
       }).catch(function(error) {
         console.warn('[Live2D] Shizuku failed to load:', error);
+        // Restore a usable cats mode if initialization fails.
+        if (currentMode === 'shizuku') {
+          currentMode = 'cats';
+          setShizukuVisible(false);
+          stage.style.display = hidden ? 'none' : 'block';
+          modeToggle.textContent = '切换 Shizuku';
+        }
       });
     } else {
       currentMode = 'cats';
