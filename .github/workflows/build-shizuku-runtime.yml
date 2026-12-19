@@ -7,6 +7,11 @@ on:
       - "scripts/patch-live2d-widget.py"
       - ".github/workflows/build-shizuku-runtime.yml"
 
+# Only one build may publish generated assets to this branch at a time.
+concurrency:
+  group: shizuku-runtime-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -18,6 +23,7 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 16
@@ -30,7 +36,9 @@ jobs:
           git add assets/live2d/runtime
           if git diff --cached --quiet; then
             echo "Runtime is already up to date."
-          else
-            git commit -m "Build patched Shizuku Live2D runtime"
-            git push
+            exit 0
           fi
+          git commit -m "Build patched Shizuku Live2D runtime"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
