@@ -26,9 +26,18 @@ s = s.replace(old, old + """
 old = """                        thisRef.preloadMotionGroup(cDefine.MOTION_GROUP_IDLE);
                         thisRef.mainMotionManager.stopAllMotions();"""
 new = """                        thisRef.preloadMotionGroup(cDefine.MOTION_GROUP_IDLE);
-                        thisRef.preloadMP3Group(cDefine.MOTION_GROUP_FLICK_HEAD);
-                        thisRef.preloadMP3Group(cDefine.MOTION_GROUP_TAP_BODY);
-                        thisRef.mainMotionManager.stopAllMotions();"""
+                        // Finish audio warm-up before exposing the model to clicks.
+                        Promise.all([
+                            thisRef.preloadMP3Group(cDefine.MOTION_GROUP_FLICK_HEAD),
+                            thisRef.preloadMP3Group(cDefine.MOTION_GROUP_TAP_BODY)
+                        ]).catch(function(error) {
+                            console.warn("Live2D audio warm-up incomplete:", error);
+                        }).then(function() {
+                            thisRef.mainMotionManager.stopAllMotions();
+                            thisRef.setUpdating(false);
+                            thisRef.setInitialized(true);
+                            if (typeof callback == "function") callback();
+                        });"""
 if old not in s: raise SystemExit("cModel.js preload insertion point not found")
 s = s.replace(old, new, 1)
 
@@ -60,10 +69,12 @@ cModel.prototype.preloadMP3 = function(url)
 
 cModel.prototype.preloadMP3Group = function(name)
 {
+    var pending = [];
     for (var i = 0; i < this.modelSetting.getMotionNum(name); i++) {
         var sound = this.modelSetting.getMotionSound(name, i);
-        if (sound) this.preloadMP3(this.modelHomeDir + sound);
+        if (sound) pending.push(this.preloadMP3(this.modelHomeDir + sound));
     }
+    return Promise.all(pending);
 };
 
 cModel.prototype.playMotionSound = function(url)
