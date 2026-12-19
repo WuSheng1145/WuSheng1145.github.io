@@ -130,4 +130,4 @@ new = '''        var soundUrl = this.modelHomeDir + soundName;
         });'''
 if old not in s: raise SystemExit("cModel.js voiced motion block not found")
 model.write_text(s.replace(old, new, 1))
-print("Patched cManager.js and cModel.js")
+print("Patched cManager.js and cModel.js; interaction audio warm-up is awaited")
