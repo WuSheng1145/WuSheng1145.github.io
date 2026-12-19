@@ -45,6 +45,53 @@ document.addEventListener('DOMContentLoaded', function() {
   var currentMode = 'cats';
   var shizukuLoaded = false;
   var shizukuLoading = null;
+  var shizukuAudioPool = [];
+  var lastShizukuAudio = -1;
+  var shizukuAudioBase = 'https://cdn.jsdelivr.net/gh/shiyuhuiya/shizuku@master/shizuku/snd/';
+
+  // Preload the original Shizuku voice clips so they can start promptly on interaction.
+  function preloadShizukuAudio() {
+    if (shizukuAudioPool.length) return;
+    var files = [
+      'flickHead_00.mp3', 'flickHead_01.mp3', 'flickHead_02.mp3',
+      'tapBody_00.mp3', 'tapBody_01.mp3', 'tapBody_02.mp3',
+      'pinchIn_00.mp3', 'pinchIn_01.mp3', 'pinchIn_02.mp3',
+      'pinchOut_00.mp3', 'pinchOut_01.mp3', 'pinchOut_02.mp3',
+      'shake_00.mp3', 'shake_01.mp3', 'shake_02.mp3'
+    ];
+    shizukuAudioPool = files.map(function(file) {
+      var audio = new Audio(shizukuAudioBase + file);
+      audio.preload = 'auto';
+      return audio;
+    });
+  }
+
+  function bindShizukuAudio() {
+    var shizukuCanvas = document.getElementById('live2dcanvas');
+    if (!shizukuCanvas || shizukuCanvas.dataset.audioBound === 'true') return;
+    shizukuCanvas.dataset.audioBound = 'true';
+    shizukuCanvas.addEventListener('pointerup', function(event) {
+      var rect = shizukuCanvas.getBoundingClientRect();
+      var y = (event.clientY - rect.top) / Math.max(rect.height, 1);
+      // Head taps use the original flick-head voice set; body taps use the tap-body set.
+      var candidates = y < 0.43 ? [0, 1, 2] : [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+      var choice;
+      do {
+        choice = candidates[Math.floor(Math.random() * candidates.length)];
+      } while (candidates.length > 1 && choice === lastShizukuAudio);
+      lastShizukuAudio = choice;
+      var audio = shizukuAudioPool[choice];
+      if (!audio) return;
+      audio.pause();
+      audio.currentTime = 0;
+      var playback = audio.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(function(error) {
+          console.warn('[Live2D] Shizuku audio playback was blocked:', error);
+        });
+      }
+    });
+  }
 
   function setShizukuVisible(visible) {
     var landlord = document.getElementById('landlord');
@@ -64,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!window.L2Dwidget) throw new Error('Shizuku runtime is unavailable');
         window.L2Dwidget.init({
           model: {
-            jsonPath: 'https://cdn.jsdelivr.net/npm/live2d-widget-model-shizuku@1.0.5/assets/shizuku.model.json',
+            jsonPath: 'https://cdn.jsdelivr.net/gh/shiyuhuiya/shizuku@master/shizuku/live2d.json',
             scale: 0.9,
             hHeadPos: 0.5,
             vHeadPos: 0.618
@@ -89,9 +136,11 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         });
         shizukuLoaded = true;
+        preloadShizukuAudio();
         window.setTimeout(function() {
+          bindShizukuAudio();
           setShizukuVisible(currentMode === 'shizuku');
-        }, 500);
+        }, 700);
       })
       .catch(function(error) {
         shizukuLoading = null;
