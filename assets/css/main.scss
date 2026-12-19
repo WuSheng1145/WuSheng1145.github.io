@@ -561,3 +561,84 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hero-actions a.action-primary span {
   color: #ffffff !important;
 }
+
+
+/* Higher-contrast VS Code palette: brighten syntax tokens against the near-black surface */
+.page__content .highlighter-rouge pre,
+.page__content figure.highlight pre,
+.page__content .highlighter-rouge code,
+.page__content figure.highlight code {
+  color: #f0f0f0 !important;
+}
+/* Preprocessor directives, headers and namespaces */
+.page__content .highlighter-rouge .cp,
+.page__content .highlighter-rouge .cpf,
+.page__content .highlighter-rouge .nn,
+.page__content figure.highlight .cp,
+.page__content figure.highlight .cpf,
+.page__content figure.highlight .nn { color: #9cdcfe !important; }
+/* Keywords and types */
+.page__content .highlighter-rouge .k,
+.page__content .highlighter-rouge .kc,
+.page__content .highlighter-rouge .kd,
+.page__content .highlighter-rouge .kn,
+.page__content .highlighter-rouge .kp,
+.page__content .highlighter-rouge .kr,
+.page__content .highlighter-rouge .kt,
+.page__content figure.highlight .k,
+.page__content figure.highlight .kc,
+.page__content figure.highlight .kd,
+.page__content figure.highlight .kn,
+.page__content figure.highlight .kp,
+.page__content figure.highlight .kr,
+.page__content figure.highlight .kt { color: #e5a0e8 !important; }
+/* Function names and built-ins */
+.page__content .highlighter-rouge .nf,
+.page__content .highlighter-rouge .nb,
+.page__content figure.highlight .nf,
+.page__content figure.highlight .nb { color: #82cfff !important; }
+/* Strings */
+.page__content .highlighter-rouge .s,
+.page__content .highlighter-rouge .s1,
+.page__content .highlighter-rouge .s2,
+.page__content .highlighter-rouge .sb,
+.page__content .highlighter-rouge .sc,
+.page__content .highlighter-rouge .sd,
+.page__content .highlighter-rouge .se,
+.page__content .highlighter-rouge .sh,
+.page__content .highlighter-rouge .si,
+.page__content .highlighter-rouge .sx,
+.page__content figure.highlight .s,
+.page__content figure.highlight .s1,
+.page__content figure.highlight .s2,
+.page__content figure.highlight .sb,
+.page__content figure.highlight .sc,
+.page__content figure.highlight .sd,
+.page__content figure.highlight .se,
+.page__content figure.highlight .sh,
+.page__content figure.highlight .si,
+.page__content figure.highlight .sx { color: #f2a982 !important; }
+/* Numbers, constants and comments */
+.page__content .highlighter-rouge .m,
+.page__content .highlighter-rouge .mf,
+.page__content .highlighter-rouge .mi,
+.page__content .highlighter-rouge .mo,
+.page__content figure.highlight .m,
+.page__content figure.highlight .mf,
+.page__content figure.highlight .mi,
+.page__content figure.highlight .mo { color: #c5e1a5 !important; }
+.page__content .highlighter-rouge .c,
+.page__content .highlighter-rouge .cm,
+.page__content .highlighter-rouge .c1,
+.page__content .highlighter-rouge .cs,
+.page__content figure.highlight .c,
+.page__content figure.highlight .cm,
+.page__content figure.highlight .c1,
+.page__content figure.highlight .cs { color: #9acb8b !important; }
+/* Operators and punctuation */
+.page__content .highlighter-rouge .o,
+.page__content .highlighter-rouge .ow,
+.page__content .highlighter-rouge .p,
+.page__content figure.highlight .o,
+.page__content figure.highlight .ow,
+.page__content figure.highlight .p { color: #eeeeee !important; }
