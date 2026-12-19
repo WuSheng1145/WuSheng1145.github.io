@@ -20,10 +20,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var stage = document.createElement('div');
   stage.id = 'live2d-pets';
+  // Keep the widget anchored to the viewport even if theme CSS changes.
+  stage.style.cssText = 'position:fixed;right:8px;left:auto;bottom:0;width:340px;height:270px;z-index:30;pointer-events:none;opacity:.96;';
   stage.setAttribute('aria-label', 'Live2D 猫咪伙伴：白猫山药泥与黑猫羊栖菜');
 
   var canvas = document.createElement('canvas');
   canvas.id = 'live2d-stage';
+  canvas.style.cssText = 'display:block;position:absolute;right:0;bottom:0;width:100%;height:100%;pointer-events:auto;';
   stage.appendChild(canvas);
   document.body.appendChild(stage);
   document.body.appendChild(toggle);
@@ -130,16 +133,32 @@ document.addEventListener('DOMContentLoaded', function() {
       return Promise.all(modelPaths.map(function(path) {
         return Live2DModel.from(path);
       })).then(function(models) {
-        models.forEach(function(model, index) {
+        function resizeStage() {
+          var mobile = window.matchMedia('(max-width: 640px)').matches;
+          var width = mobile ? 228 : 340;
+          var height = mobile ? 190 : 270;
+          stage.style.width = width + 'px';
+          stage.style.height = height + 'px';
+          stage.style.right = '8px';
+          stage.style.left = 'auto';
+          app.renderer.resize(width, height);
+
+          models.forEach(function(model, index) {
+            model._baseWidth = model._baseWidth || model.width;
+            model._baseHeight = model._baseHeight || model.height;
+            var maxWidth = mobile ? 103 : 150;
+            var maxHeight = mobile ? 165 : 238;
+            var scale = Math.min(maxWidth / model._baseWidth, maxHeight / model._baseHeight);
+            model.scale.set(scale);
+            model.anchor.set(0.5, 1);
+            model.x = width * (index === 0 ? 0.28 : 0.72);
+            model.y = height - 10;
+          });
+        }
+
+        models.forEach(function(model) {
           model._baseWidth = model.width;
           model._baseHeight = model.height;
-          var maxWidth = 150;
-          var maxHeight = 238;
-          var scale = Math.min(maxWidth / model._baseWidth, maxHeight / model._baseHeight);
-          model.scale.set(scale);
-          model.anchor.set(0.5, 1);
-          model.x = index === 0 ? 95 : 245;
-          model.y = 258;
           model.interactive = true;
           model.cursor = 'pointer';
           model.on('pointertap', function() {
@@ -148,22 +167,6 @@ document.addEventListener('DOMContentLoaded', function() {
           app.stage.addChild(model);
           model.motion('Idle');
         });
-
-        function resizeStage() {
-          var mobile = window.matchMedia('(max-width: 640px)').matches;
-          var width = mobile ? 228 : 340;
-          var height = mobile ? 190 : 270;
-          app.renderer.resize(width, height);
-
-          models.forEach(function(model, index) {
-            var maxWidth = mobile ? 103 : 150;
-            var maxHeight = mobile ? 165 : 238;
-            var scale = Math.min(maxWidth / model._baseWidth, maxHeight / model._baseHeight);
-            model.scale.set(scale);
-            model.x = width * (index === 0 ? 0.28 : 0.72);
-            model.y = height - 10;
-          });
-        }
 
         resizeStage();
         window.addEventListener('resize', resizeStage, { passive: true });
