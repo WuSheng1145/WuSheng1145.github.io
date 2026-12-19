@@ -548,3 +548,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .page__content .highlighter-rouge .ow,
 .page__content figure.highlight .o,
 .page__content figure.highlight .ow { color: #d4d4d4 !important; }
+
+
+/* Ensure the primary hero button label has strong contrast */
+.hero-actions a.action-primary,
+.hero-actions a.action-primary:visited,
+.hero-actions a.action-primary:hover,
+.hero-actions a.action-primary:focus {
+  color: #ffffff !important;
+  opacity: 1;
+}
+.hero-actions a.action-primary span {
+  color: #ffffff !important;
+}
