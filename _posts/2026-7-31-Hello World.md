@@ -2,7 +2,7 @@
 title: "Hello World"
 date: 2026-07-31 22:45:00 +0800
 categories: 随笔
-tags: [生活, OI]
+tags: [博客, OI]
 ---
 
 这是我的第一篇博客！
