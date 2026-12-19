@@ -56,10 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
   function initShizuku() {
     if (shizukuLoaded) return Promise.resolve();
     if (shizukuLoading) return shizukuLoading;
-    shizukuLoading = loadScript('https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js')
-      .then(function() {
-        return loadScript('https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.0.min.js');
-      })
+    shizukuLoading = loadScript('{{ "/assets/live2d/runtime/L2Dwidget.min.js" | relative_url }}')
       .then(function() {
         if (!window.L2Dwidget) throw new Error('Shizuku runtime is unavailable');
         window.L2Dwidget.init({
