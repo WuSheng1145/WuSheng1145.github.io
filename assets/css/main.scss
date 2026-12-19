@@ -759,7 +759,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 #live2d-pets {
   position: fixed;
   z-index: 30;
-  right: 8px;
+  right: 40px;
   bottom: 0;
   width: 340px;
   height: 270px;
@@ -775,7 +775,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .kanban-toggle {
   position: fixed;
   z-index: 31;
-  right: 350px;
+  right: 8px;
   bottom: 108px;
   display: flex;
   align-items: center;
@@ -809,12 +809,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 @media (max-width: 640px) {
   #live2d-pets {
-    right: 0;
+    right: 30px;
     width: 228px;
     height: 190px;
   }
   .kanban-toggle {
-    right: 230px;
+    right: 6px;
     bottom: 78px;
     min-width: 22px;
     min-height: 42px;
