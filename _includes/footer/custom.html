@@ -47,10 +47,22 @@ document.addEventListener('DOMContentLoaded', function() {
   var shizukuLoading = null;
 
   function setShizukuVisible(visible) {
-    var landlord = document.getElementById('landlord');
-    if (landlord) landlord.style.display = visible ? '' : 'none';
+    // L2Dwidget's configured container is #live2d-widget (not #landlord).
+    var widget = document.getElementById('live2d-widget');
     var shizukuCanvas = document.getElementById('live2dcanvas');
-    if (shizukuCanvas) shizukuCanvas.style.display = visible ? '' : 'none';
+
+    if (widget) {
+      widget.style.setProperty('display', visible ? 'block' : 'none', 'important');
+      widget.style.setProperty('visibility', visible ? 'visible' : 'hidden', 'important');
+      widget.style.setProperty('opacity', visible ? '1' : '0', 'important');
+      widget.style.setProperty('z-index', '99998', 'important');
+      widget.style.setProperty('pointer-events', visible ? 'auto' : 'none', 'important');
+    }
+
+    if (shizukuCanvas) {
+      shizukuCanvas.style.setProperty('display', visible ? 'block' : 'none', 'important');
+      shizukuCanvas.style.setProperty('visibility', visible ? 'visible' : 'hidden', 'important');
+    }
   }
 
   function initShizuku() {
