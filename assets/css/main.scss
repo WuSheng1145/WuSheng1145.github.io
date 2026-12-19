@@ -460,3 +460,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .retrospective-raw-template .highlighter-rouge,
   .retrospective-raw-template figure.highlight { margin-right: .75rem; margin-left: .75rem; }
 }
+
+
+/* Code blocks: slightly deeper sage surface for clearer contrast */
+.page__content div.highlighter-rouge,
+.page__content figure.highlight,
+.page__content .highlighter-rouge pre,
+.page__content figure.highlight pre {
+  background: #e5e9e2 !important;
+}
+.page__content div.highlighter-rouge,
+.page__content figure.highlight {
+  border-color: #cfd8ce;
+}
