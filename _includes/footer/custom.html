@@ -1,15 +1,88 @@
 <!-- start custom footer snippets -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  var btn = document.querySelector('.back-to-top');
-  if (btn) {
-    btn.addEventListener('click', function(e) {
-      e.preventDefault();
+  var backToTop = document.querySelector('.back-to-top');
+  if (backToTop) {
+    backToTop.addEventListener('click', function(event) {
+      event.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  // Load the Live2D companion after the page is ready.
+  var widgetScript = document.createElement('script');
+  widgetScript.src = 'https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js';
+  widgetScript.async = true;
+  widgetScript.onload = function() {
+    if (!window.L2Dwidget) return;
+
+    window.L2Dwidget.init({
+      model: {
+        jsonPath: 'https://cdn.jsdelivr.net/npm/live2d-widget-model-shizuku@1.0.5/assets/shizuku.model.json',
+        scale: 0.9,
+        hHeadPos: 0.5,
+        vHeadPos: 0.618
+      },
+      display: {
+        superSample: 1,
+        width: 150,
+        height: 300,
+        position: 'right',
+        hOffset: -8,
+        vOffset: -12
+      },
+      mobile: {
+        show: true,
+        scale: 0.48,
+        motion: false
+      },
+      react: {
+        opacityDefault: 0.92,
+        opacityOnHover: 1
+      },
+      dialog: {
+        enable: true,
+        script: {
+          every_idle_10s: '欢迎来到这里。今天也要把问题想清楚呀。',
+          tap_body: '诶？是在叫我吗？',
+          tap_face: '被发现啦……请多指教！'
+        }
+      }
+    });
+  };
+  widgetScript.onerror = function() {
+    var toggle = document.getElementById('kanban-toggle');
+    if (toggle) {
+      toggle.textContent = '看板娘暂不可用';
+      toggle.disabled = true;
+    }
+  };
+  document.body.appendChild(widgetScript);
+
+  // A small, accessible switch keeps the character out of the way when needed.
+  var hidden = false;
+  var toggle = document.createElement('button');
+  toggle.id = 'kanban-toggle';
+  toggle.type = 'button';
+  toggle.className = 'kanban-toggle';
+  toggle.textContent = '收起看板娘';
+  toggle.setAttribute('aria-controls', 'live2dcanvas');
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.addEventListener('click', function() {
+    hidden = !hidden;
+    toggle.textContent = hidden ? '显示看板娘' : '收起看板娘';
+    toggle.setAttribute('aria-pressed', String(hidden));
+    var canvas = document.getElementById('live2dcanvas');
+    if (canvas) canvas.style.display = hidden ? 'none' : '';
+  });
+  document.body.appendChild(toggle);
+
+  var observer = new MutationObserver(function() {
+    var canvas = document.getElementById('live2dcanvas');
+    if (canvas && hidden) canvas.style.display = 'none';
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
 });
 </script>
-
 
 <!-- end custom footer snippets -->
