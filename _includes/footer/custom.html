@@ -86,9 +86,25 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         });
         shizukuLoaded = true;
-        window.setTimeout(function() {
-          setShizukuVisible(currentMode === 'shizuku');
-        }, 700);
+
+        // The widget script loads before its model canvas is necessarily created.
+        // Wait for the actual DOM nodes instead of relying on a fixed 700ms delay.
+        function revealShizukuWhenReady(attempt) {
+          var landlord = document.getElementById('landlord');
+          var shizukuCanvas = document.getElementById('live2dcanvas');
+          if (landlord || shizukuCanvas) {
+            setShizukuVisible(currentMode === 'shizuku');
+            return;
+          }
+          if (attempt < 150) {
+            window.setTimeout(function() {
+              revealShizukuWhenReady(attempt + 1);
+            }, 100);
+          } else {
+            console.warn('[Live2D] Shizuku canvas was not created after initialization.');
+          }
+        }
+        revealShizukuWhenReady(0);
       })
       .catch(function(error) {
         shizukuLoading = null;
