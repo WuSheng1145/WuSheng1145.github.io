@@ -103,7 +103,15 @@ cModel.prototype.playMotionSound = function(url, onStarted)
         source.buffer = buffer;
         source.connect(context.destination);
         source.start(0);
-        if (onStarted) onStarted();
+        // Web Audio schedules sound immediately, but it reaches the speakers
+        // after the device output latency. Delay the visual motion by that
+        // same latency so the mouth animation does not lead the audible voice.
+        var outputDelay = Math.max(0,
+            (context.outputLatency || context.baseLatency || 0) * 1000);
+        if (onStarted) {
+            if (outputDelay > 1) setTimeout(onStarted, outputDelay);
+            else onStarted();
+        }
     };
     if (context.state === 'suspended') {
         context.resume().then(start).catch(function(error) {
