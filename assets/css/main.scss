@@ -642,3 +642,103 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .page__content figure.highlight .o,
 .page__content figure.highlight .ow,
 .page__content figure.highlight .p { color: #eeeeee !important; }
+
+
+/* Richer VS Code-inspired syntax palette: distinguish more token categories */
+.page__content .highlighter-rouge .cp,
+.page__content .highlighter-rouge .cpf,
+.page__content figure.highlight .cp,
+.page__content figure.highlight .cpf { color: #569cd6 !important; } /* preprocessor */
+
+.page__content .highlighter-rouge .k,
+.page__content .highlighter-rouge .kc,
+.page__content .highlighter-rouge .kd,
+.page__content .highlighter-rouge .kn,
+.page__content .highlighter-rouge .kp,
+.page__content .highlighter-rouge .kr,
+.page__content figure.highlight .k,
+.page__content figure.highlight .kc,
+.page__content figure.highlight .kd,
+.page__content figure.highlight .kn,
+.page__content figure.highlight .kp,
+.page__content figure.highlight .kr { color: #c586c0 !important; } /* keywords */
+
+.page__content .highlighter-rouge .kt,
+.page__content figure.highlight .kt { color: #4ec9b0 !important; } /* data types */
+
+.page__content .highlighter-rouge .nf,
+.page__content figure.highlight .nf { color: #dcdcaa !important; } /* functions */
+
+.page__content .highlighter-rouge .nc,
+.page__content figure.highlight .nc { color: #4ec9b0 !important; } /* class names */
+
+.page__content .highlighter-rouge .nn,
+.page__content figure.highlight .nn { color: #9cdcfe !important; } /* namespaces */
+
+.page__content .highlighter-rouge .nb,
+.page__content figure.highlight .nb { color: #4fc1ff !important; } /* built-ins */
+
+.page__content .highlighter-rouge .na,
+.page__content figure.highlight .na { color: #9cdcfe !important; } /* attributes */
+
+.page__content .highlighter-rouge .no,
+.page__content figure.highlight .no { color: #b5cea8 !important; } /* constants */
+
+.page__content .highlighter-rouge .nv,
+.page__content .highlighter-rouge .vc,
+.page__content .highlighter-rouge .vg,
+.page__content .highlighter-rouge .vi,
+.page__content figure.highlight .nv,
+.page__content figure.highlight .vc,
+.page__content figure.highlight .vg,
+.page__content figure.highlight .vi { color: #9cdcfe !important; } /* variables */
+
+.page__content .highlighter-rouge .s,
+.page__content .highlighter-rouge .s1,
+.page__content .highlighter-rouge .s2,
+.page__content .highlighter-rouge .sb,
+.page__content .highlighter-rouge .sc,
+.page__content .highlighter-rouge .sd,
+.page__content .highlighter-rouge .se,
+.page__content .highlighter-rouge .sh,
+.page__content .highlighter-rouge .si,
+.page__content .highlighter-rouge .sx,
+.page__content figure.highlight .s,
+.page__content figure.highlight .s1,
+.page__content figure.highlight .s2,
+.page__content figure.highlight .sb,
+.page__content figure.highlight .sc,
+.page__content figure.highlight .sd,
+.page__content figure.highlight .se,
+.page__content figure.highlight .sh,
+.page__content figure.highlight .si,
+.page__content figure.highlight .sx { color: #ce9178 !important; } /* strings */
+
+.page__content .highlighter-rouge .m,
+.page__content .highlighter-rouge .mf,
+.page__content .highlighter-rouge .mi,
+.page__content .highlighter-rouge .mo,
+.page__content figure.highlight .m,
+.page__content figure.highlight .mf,
+.page__content figure.highlight .mi,
+.page__content figure.highlight .mo { color: #b5cea8 !important; } /* numbers */
+
+.page__content .highlighter-rouge .c,
+.page__content .highlighter-rouge .cm,
+.page__content .highlighter-rouge .c1,
+.page__content .highlighter-rouge .cs,
+.page__content figure.highlight .c,
+.page__content figure.highlight .cm,
+.page__content figure.highlight .c1,
+.page__content figure.highlight .cs { color: #6a9955 !important; } /* comments */
+
+.page__content .highlighter-rouge .o,
+.page__content .highlighter-rouge .ow,
+.page__content figure.highlight .o,
+.page__content figure.highlight .ow { color: #d4d4d4 !important; } /* operators */
+
+.page__content .highlighter-rouge .p,
+.page__content figure.highlight .p { color: #d4d4d4 !important; } /* punctuation */
+
+.page__content .highlighter-rouge .err,
+.page__content figure.highlight .err { color: #f44747 !important; } /* errors */
