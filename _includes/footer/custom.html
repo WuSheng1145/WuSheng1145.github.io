@@ -47,120 +47,65 @@ document.addEventListener('DOMContentLoaded', function() {
   var shizukuLoading = null;
 
   function setShizukuVisible(visible) {
-    // L2Dwidget creates #live2d-widget as the actual wrapper and
-    // #live2dcanvas inside it. Keep the canvas in layout so WebGL can
-    // initialize even while Shizuku is hidden.
-    var container = document.getElementById('live2d-widget');
-    if (container) {
-      container.style.visibility = visible ? 'visible' : 'hidden';
-      container.style.pointerEvents = visible ? 'auto' : 'none';
-    }
+    var landlord = document.getElementById('landlord');
+    if (landlord) landlord.style.display = visible ? '' : 'none';
+    var shizukuCanvas = document.getElementById('live2dcanvas');
+    if (shizukuCanvas) shizukuCanvas.style.display = visible ? '' : 'none';
   }
 
   function initShizuku() {
     if (shizukuLoaded) return Promise.resolve();
     if (shizukuLoading) return shizukuLoading;
-
     shizukuLoading = loadScript('{{ "/assets/live2d/runtime/L2Dwidget.min.js" | relative_url }}')
       .then(function() {
         if (!window.L2Dwidget) throw new Error('Shizuku runtime is unavailable');
-
-        // L2Dwidget.init() is asynchronous: it loads its core chunk and
-        // creates the wrapper/canvas later. Wait for both real elements.
-        return new Promise(function(resolve, reject) {
-          var settled = false;
-          var observer = null;
-          var timeout = window.setTimeout(function() {
-            finish(new Error('Shizuku widget did not create its container and canvas within 20 seconds'));
-          }, 20000);
-
-          function finish(error) {
-            if (settled) return;
-            settled = true;
-            window.clearTimeout(timeout);
-            if (observer) observer.disconnect();
-            if (error) reject(error);
-            else resolve();
-          }
-
-          function checkReady() {
-            var container = document.getElementById('live2d-widget');
-            var shizukuCanvas = document.getElementById('live2dcanvas');
-            if (container && shizukuCanvas && container.contains(shizukuCanvas)) {
-              setShizukuVisible(currentMode === 'shizuku');
-              finish();
+        window.L2Dwidget.init({
+          model: {
+            jsonPath: '{{ "/assets/live2d/shizuku/live2d.json" | relative_url }}',
+            scale: 0.9,
+            hHeadPos: 0.5,
+            vHeadPos: 0.618
+          },
+          display: {
+            superSample: 2,
+            width: 150,
+            height: 300,
+            position: 'right',
+            hOffset: -8,
+            vOffset: -12
+          },
+          mobile: { show: true, scale: 0.48, motion: false },
+          react: { opacityDefault: 0.92, opacityOnHover: 1 },
+          dialog: {
+            enable: true,
+            script: {
+              every_idle_10s: '欢迎来到这里。今天也要把问题想清楚呀。',
+              tap_body: '诶？是在叫我吗？',
+              tap_face: '被发现啦……请多指教！'
             }
           }
-
-          observer = new MutationObserver(checkReady);
-          observer.observe(document.body, { childList: true, subtree: true });
-
-          try {
-            window.L2Dwidget.init({
-              model: {
-                jsonPath: '{{ "/assets/live2d/shizuku/live2d.json" | relative_url }}',
-                scale: 0.9,
-                hHeadPos: 0.5,
-                vHeadPos: 0.618
-              },
-              display: {
-                superSample: 2,
-                width: 150,
-                height: 300,
-                position: 'right',
-                hOffset: -8,
-                vOffset: -12
-              },
-              mobile: { show: true, scale: 0.48, motion: false },
-              react: { opacityDefault: 0.92, opacityOnHover: 1 },
-              dialog: {
-                enable: true,
-                script: {
-                  every_idle_10s: '欢迎来到这里。今天也要把问题想清楚呀。',
-                  tap_body: '诶？是在叫我吗？',
-                  tap_face: '被发现啦……请多指教！'
-                }
-              }
-            });
-            checkReady();
-          } catch (error) {
-            finish(error);
-          }
         });
-      })
-      .then(function() {
         shizukuLoaded = true;
+        window.setTimeout(function() {
+          setShizukuVisible(currentMode === 'shizuku');
+        }, 700);
       })
       .catch(function(error) {
         shizukuLoading = null;
-        console.error('[Live2D] Shizuku initialization failed:', error);
         throw error;
       });
-
     return shizukuLoading;
   }
 
   modeToggle.addEventListener('click', function() {
     if (currentMode === 'cats') {
-      // Switch the UI state immediately; do not make the button wait for
-      // the asynchronous Shizuku runtime/model initialization.
-      currentMode = 'shizuku';
-      stage.style.display = 'none';
-      setShizukuVisible(shizukuLoaded);
-      modeToggle.textContent = '切换猫咪';
-
       initShizuku().then(function() {
-        // The user may have switched back to cats while Shizuku was loading.
-        if (currentMode === 'shizuku') setShizukuVisible(true);
+        currentMode = 'shizuku';
+        stage.style.display = 'none';
+        setShizukuVisible(true);
+        modeToggle.textContent = '切换猫咪';
       }).catch(function(error) {
         console.warn('[Live2D] Shizuku failed to load:', error);
-        // Restore a usable cats mode if initialization fails.
-        if (currentMode === 'shizuku') {
-          currentMode = 'cats';
-          setShizukuVisible(false);
-          stage.style.display = hidden ? 'none' : 'block';
-          modeToggle.textContent = '切换 Shizuku';
-        }
       });
     } else {
       currentMode = 'cats';
