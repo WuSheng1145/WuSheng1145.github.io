@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "scripts/patch-live2d-widget.py"
+      - ".github/workflows/build-shizuku-runtime.yml"
 
 permissions:
   contents: write
