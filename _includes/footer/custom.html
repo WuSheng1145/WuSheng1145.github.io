@@ -88,14 +88,9 @@ document.addEventListener('DOMContentLoaded', function() {
           },
           mobile: { show: true, scale: 0.48, motion: false },
           react: { opacityDefault: 0.92, opacityOnHover: 1 },
-          dialog: {
-            enable: true,
-            script: {
-              every_idle_10s: '欢迎来到这里。今天也要把问题想清楚呀。',
-              tap_body: '诶？是在叫我吗？',
-              tap_face: '被发现啦……请多指教！'
-            }
-          }
+          // Disable the legacy dialog plugin: its emitter registry does not
+          // recognize tap_body/tap_face and throws during widget initialization.
+          dialog: { enable: false }
         });
         shizukuLoaded = true;
         window.setTimeout(function() {
