@@ -9,92 +9,170 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Load the Live2D companion after the page is ready.
-  var widgetScript = document.createElement('script');
-  widgetScript.src = 'https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js';
-  widgetScript.async = true;
-  widgetScript.onload = function() {
-    var widgetChunk = document.createElement('script');
-    widgetChunk.src = 'https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.0.min.js';
-    widgetChunk.onload = function() {
-      if (!window.L2Dwidget) return;
-
-      window.L2Dwidget.init({
-      model: {
-        jsonPath: 'https://cdn.jsdelivr.net/npm/live2d-widget-model-shizuku@1.0.5/assets/shizuku.model.json',
-        scale: 0.9,
-        hHeadPos: 0.5,
-        vHeadPos: 0.618
-      },
-      display: {
-        // Render at 2x resolution, while keeping the on-screen size unchanged.
-        superSample: 2,
-        width: 150,
-        height: 300,
-        position: 'right',
-        hOffset: -8,
-        vOffset: -12
-      },
-      mobile: {
-        show: true,
-        scale: 0.48,
-        motion: false
-      },
-      react: {
-        opacityDefault: 0.92,
-        opacityOnHover: 1
-      },
-      dialog: {
-        enable: true,
-        script: {
-          every_idle_10s: '欢迎来到这里。今天也要把问题想清楚呀。',
-          tap_body: '诶？是在叫我吗？',
-          tap_face: '被发现啦……请多指教！'
-        }
-      }
-      });
-    };
-    widgetChunk.onerror = function() {
-      var toggle = document.getElementById('kanban-toggle');
-      if (toggle) {
-        toggle.textContent = '看板娘暂不可用';
-        toggle.disabled = true;
-      }
-    };
-    document.body.appendChild(widgetChunk);
-  };
-  widgetScript.onerror = function() {
-    var toggle = document.getElementById('kanban-toggle');
-    if (toggle) {
-      toggle.textContent = '看板娘暂不可用';
-      toggle.disabled = true;
-    }
-  };
-  document.body.appendChild(widgetScript);
-
-  // A small, accessible switch keeps the character out of the way when needed.
   var hidden = false;
   var toggle = document.createElement('button');
   toggle.id = 'kanban-toggle';
   toggle.type = 'button';
   toggle.className = 'kanban-toggle';
   toggle.textContent = '收起';
-  toggle.setAttribute('aria-controls', 'live2dcanvas');
+  toggle.setAttribute('aria-controls', 'live2d-pets');
   toggle.setAttribute('aria-pressed', 'false');
+
+  var stage = document.createElement('div');
+  stage.id = 'live2d-pets';
+  stage.setAttribute('aria-label', 'Live2D 猫咪伙伴：白猫山药泥与黑猫羊栖菜');
+
+  var canvas = document.createElement('canvas');
+  canvas.id = 'live2d-stage';
+  stage.appendChild(canvas);
+  document.body.appendChild(stage);
+  document.body.appendChild(toggle);
+
   toggle.addEventListener('click', function() {
     hidden = !hidden;
     toggle.textContent = hidden ? '显示' : '收起';
     toggle.setAttribute('aria-pressed', String(hidden));
-    var canvas = document.getElementById('live2dcanvas');
-    if (canvas) canvas.style.display = hidden ? 'none' : '';
+    stage.style.display = hidden ? 'none' : 'block';
   });
-  document.body.appendChild(toggle);
 
-  var observer = new MutationObserver(function() {
-    var canvas = document.getElementById('live2dcanvas');
-    if (canvas && hidden) canvas.style.display = 'none';
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
+  function loadScript(src) {
+    return new Promise(function(resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = function() { reject(new Error('Failed to load ' + src)); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function showFallback() {
+    stage.remove();
+    toggle.textContent = '看板娘暂不可用';
+    toggle.disabled = true;
+
+    // Keep the existing Shizuku companion as a fallback until model assets
+    // are present or if a third-party runtime fails to load.
+    loadScript('https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js')
+      .then(function() {
+        return loadScript('https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.0.min.js');
+      })
+      .then(function() {
+        if (!window.L2Dwidget) return;
+        window.L2Dwidget.init({
+          model: {
+            jsonPath: 'https://cdn.jsdelivr.net/npm/live2d-widget-model-shizuku@1.0.5/assets/shizuku.model.json',
+            scale: 0.9,
+            hHeadPos: 0.5,
+            vHeadPos: 0.618
+          },
+          display: {
+            superSample: 2,
+            width: 150,
+            height: 300,
+            position: 'right',
+            hOffset: -8,
+            vOffset: -12
+          },
+          mobile: { show: true, scale: 0.48, motion: false },
+          react: { opacityDefault: 0.92, opacityOnHover: 1 },
+          dialog: {
+            enable: true,
+            script: {
+              every_idle_10s: '欢迎来到这里。今天也要把问题想清楚呀。',
+              tap_body: '诶？是在叫我吗？',
+              tap_face: '被发现啦……请多指教！'
+            }
+          }
+        });
+      })
+      .catch(function(error) {
+        console.warn('[Live2D] Shizuku fallback failed:', error);
+      });
+  }
+
+  var assetBase = '{{ "/assets/live2d" | relative_url }}';
+
+  // Cubism Core is loaded from Live2D's official hosting endpoint.
+  // The two model folders are supplied separately under assets/live2d/.
+  Promise.resolve()
+    .then(function() {
+      return loadScript('https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js');
+    })
+    .then(function() {
+      return loadScript('https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js');
+    })
+    .then(function() {
+      return loadScript('https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js');
+    })
+    .then(function() {
+      if (!window.PIXI || !window.PIXI.live2d || !window.PIXI.live2d.Live2DModel) {
+        throw new Error('Pixi Live2D runtime is unavailable');
+      }
+
+      var app = new PIXI.Application({
+        view: canvas,
+        width: 340,
+        height: 270,
+        resolution: 2,
+        autoDensity: true,
+        antialias: true,
+        transparent: true,
+        backgroundAlpha: 0
+      });
+
+      var Live2DModel = PIXI.live2d.Live2DModel;
+      var modelPaths = [
+        assetBase + '/tororo/runtime/tororo.model3.json',
+        assetBase + '/hijiki/runtime/hijiki.model3.json'
+      ];
+
+      return Promise.all(modelPaths.map(function(path) {
+        return Live2DModel.from(path);
+      })).then(function(models) {
+        models.forEach(function(model, index) {
+          model._baseWidth = model.width;
+          model._baseHeight = model.height;
+          var maxWidth = 150;
+          var maxHeight = 238;
+          var scale = Math.min(maxWidth / model._baseWidth, maxHeight / model._baseHeight);
+          model.scale.set(scale);
+          model.anchor.set(0.5, 1);
+          model.x = index === 0 ? 95 : 245;
+          model.y = 258;
+          model.interactive = true;
+          model.cursor = 'pointer';
+          model.on('pointertap', function() {
+            model.motion('Tap');
+          });
+          app.stage.addChild(model);
+          model.motion('Idle');
+        });
+
+        function resizeStage() {
+          var mobile = window.matchMedia('(max-width: 640px)').matches;
+          var width = mobile ? 228 : 340;
+          var height = mobile ? 190 : 270;
+          app.renderer.resize(width, height);
+
+          models.forEach(function(model, index) {
+            var maxWidth = mobile ? 103 : 150;
+            var maxHeight = mobile ? 165 : 238;
+            var scale = Math.min(maxWidth / model._baseWidth, maxHeight / model._baseHeight);
+            model.scale.set(scale);
+            model.x = width * (index === 0 ? 0.28 : 0.72);
+            model.y = height - 10;
+          });
+        }
+
+        resizeStage();
+        window.addEventListener('resize', resizeStage, { passive: true });
+      });
+    })
+    .catch(function(error) {
+      console.warn('[Live2D] Tororo & Hijiki failed to load:', error);
+      showFallback();
+    });
 });
 </script>
 

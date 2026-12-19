@@ -755,17 +755,28 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .page__content figure.highlight .ow { color: #f0f0f0 !important; }
 
 
-/* Live2D companion */
-#live2dcanvas {
-  z-index: 30 !important;
-  max-width: 150px;
+/* Live2D Tororo & Hijiki companions */
+#live2d-pets {
+  position: fixed;
+  z-index: 30;
+  right: 8px;
+  bottom: 0;
+  width: 340px;
+  height: 270px;
+  pointer-events: none;
+  opacity: .96;
+}
+#live2d-stage {
+  display: block;
+  width: 100%;
+  height: 100%;
   pointer-events: auto;
 }
 .kanban-toggle {
   position: fixed;
   z-index: 31;
-  right: 158px;
-  bottom: 112px;
+  right: 350px;
+  bottom: 108px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -797,14 +808,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   opacity: .65;
 }
 @media (max-width: 640px) {
-  #live2dcanvas {
-    width: 108px !important;
-    height: 216px !important;
-    max-width: 108px;
+  #live2d-pets {
+    right: 0;
+    width: 228px;
+    height: 190px;
   }
   .kanban-toggle {
-    right: 112px;
-    bottom: 82px;
+    right: 230px;
+    bottom: 78px;
     min-width: 22px;
     min-height: 42px;
     padding: .28rem .2rem;
