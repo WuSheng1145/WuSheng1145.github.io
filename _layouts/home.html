@@ -7,18 +7,28 @@ layout: default
     <div class="hero-copy">
       <p class="eyebrow"><span class="status-dot"></span> HIGH SCHOOL OIer · C++ · ALGORITHM</p>
       <h1>把问题想清楚，<br><span>把过程写下来。</span></h1>
-      <p class="hero-description">你好，我是 Runfeng。一名正在学习算法与信息学竞赛的高中生。这里收录我的题解、算法笔记，以及每一次比赛后的思考。</p>
+      <p class="hero-description">你好，我是 Runfeng。一名正在学习算法与信息学竞赛的高中生。这里收录我的题解、算法笔记、训练轨迹，以及每一次比赛后的思考。</p>
       <div class="hero-actions">
         <a class="action-primary" href="{{ '/year-archive/' | relative_url }}">浏览题解 <span aria-hidden="true">↗</span></a>
-        <a class="action-secondary" href="{{ '/about/' | relative_url }}">关于这个博客</a>
+        <a class="action-secondary" href="{{ '/progress/' | relative_url }}">查看成长记录</a>
       </div>
     </div>
     <div class="hero-aside" aria-label="博客主题">
       <div class="hero-aside-top"><span>STUDY LOG</span><span>2026 — ∞</span></div>
       <div class="hero-glyph" aria-hidden="true">{ }</div>
-      <div class="hero-aside-bottom">
-        <span>THINK</span><span>·</span><span>CODE</span><span>·</span><span>REVIEW</span>
-      </div>
+      <div class="hero-aside-bottom"><span>THINK</span><span>·</span><span>CODE</span><span>·</span><span>REVIEW</span></div>
+    </div>
+  </section>
+
+  <section class="growth-preview" aria-label="训练概况">
+    <div class="growth-preview-heading">
+      <div><p class="eyebrow">BEYOND THE CODE</p><h2>正在走的路</h2></div>
+      <a class="text-link" href="{{ '/progress/' | relative_url }}">完整成长记录 ↗</a>
+    </div>
+    <div class="growth-preview-grid">
+      <div class="growth-preview-goal"><span>LONG-TERM GOAL</span><strong>{{ site.data.training.profile.long_term_goal }}</strong><small>目标时间 · {{ site.data.training.profile.target_date }}</small></div>
+      <div class="growth-preview-focus"><span>现在关注</span><ul>{% for item in site.data.training.profile.current_focus limit: 3 %}<li>{{ item }}</li>{% endfor %}</ul></div>
+      <div class="growth-preview-links"><a href="{{ '/progress/' | relative_url }}">训练统计与时间线 <b>↗</b></a><a href="{{ '/contests/' | relative_url }}">竞赛复盘 <b>↗</b></a><a href="{{ '/training-log-template/' | relative_url }}">周训练日志模板 <b>↗</b></a></div>
     </div>
   </section>
 
@@ -27,7 +37,6 @@ layout: default
       <div><p class="eyebrow">THE NOTEBOOK</p><h2>最近写下的内容</h2></div>
       <a class="text-link" href="{{ '/year-archive/' | relative_url }}">全部文章 <span aria-hidden="true">→</span></a>
     </div>
-
     {% assign posts = site.posts %}
     {% if posts.size > 0 %}
       <div class="post-list">
@@ -37,38 +46,21 @@ layout: default
             <div class="post-main">
               <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
               {% if post.excerpt %}<p>{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>{% endif %}
-              <div class="post-tags">
-                {% for category in post.categories limit: 2 %}<span>{{ category }}</span>{% endfor %}
-                {% for tag in post.tags limit: 2 %}<span>{{ tag }}</span>{% endfor %}
-              </div>
+              <div class="post-tags">{% for category in post.categories limit: 2 %}<span>{{ category }}</span>{% endfor %}{% for tag in post.tags limit: 2 %}<span>{{ tag }}</span>{% endfor %}</div>
             </div>
             <a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="阅读 {{ post.title }}">↗</a>
           </article>
         {% endfor %}
       </div>
     {% else %}
-      <div class="empty-state">
-        <span class="empty-mark">01 / START</span>
-        <h3>第一篇认真写下的题解，正在路上。</h3>
-        <p>这里会逐渐积累算法笔记、题目推导和比赛复盘。比起追求数量，我更希望每篇记录都能讲清楚一个问题。</p>
-      </div>
+      <div class="empty-state"><span class="empty-mark">01 / START</span><h3>第一篇认真写下的题解，正在路上。</h3><p>这里会逐渐积累算法笔记、题目推导和比赛复盘。比起追求数量，我更希望每篇记录都能讲清楚一个问题。</p></div>
     {% endif %}
   </section>
 
   <section class="topic-grid" aria-label="博客内容分类">
-    <a class="topic-card" href="{{ '/categories/' | relative_url }}">
-      <span class="topic-index">01</span><span class="topic-icon">⌘</span>
-      <h3>算法与题解</h3><p>从思路推导到正确性证明，记录每道题真正学到的东西。</p><span class="topic-link">按分类浏览 ↗</span>
-    </a>
-    <a class="topic-card" href="{{ '/tags/' | relative_url }}">
-      <span class="topic-index">02</span><span class="topic-icon">⌁</span>
-      <h3>知识与专题</h3><p>整理数据结构、图论、动态规划与数学等知识点。</p><span class="topic-link">按标签浏览 ↗</span>
-    </a>
-    <a class="topic-card" href="{{ '/about/' | relative_url }}">
-      <span class="topic-index">03</span><span class="topic-icon">↗</span>
-      <h3>竞赛与成长</h3><p>记录训练过程、比赛复盘，以及那些逐渐想明白的问题。</p><span class="topic-link">了解这个博客 ↗</span>
-    </a>
+    <a class="topic-card" href="{{ '/categories/' | relative_url }}"><span class="topic-index">01</span><span class="topic-icon">⌘</span><h3>算法与题解</h3><p>从思路推导到正确性证明，记录每道题真正学到的东西。</p><span class="topic-link">按分类浏览 ↗</span></a>
+    <a class="topic-card" href="{{ '/tags/' | relative_url }}"><span class="topic-index">02</span><span class="topic-icon">⌁</span><h3>知识与专题</h3><p>整理数据结构、图论、动态规划与数学等知识点。</p><span class="topic-link">按标签浏览 ↗</span></a>
+    <a class="topic-card" href="{{ '/contests/' | relative_url }}"><span class="topic-index">03</span><span class="topic-icon">↗</span><h3>竞赛与成长</h3><p>训练统计、阶段时间线与比赛复盘，让每次经历都变成下一步行动。</p><span class="topic-link">查看成长记录 ↗</span></a>
   </section>
-
   <footer class="home-note"><span>KEEP LEARNING.</span><span>每一次想明白，都值得被记录。</span></footer>
 </main>
