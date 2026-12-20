@@ -1,0 +1,161 @@
+{
+  "type": "Live2D Model Setting",
+  "name": "shizuku",
+  "model": "model/moc/shizuku.moc",
+  "textures": [
+    "model/moc/shizuku.1024/texture_00.png",
+    "model/moc/shizuku.1024/texture_01.png",
+    "model/moc/shizuku.1024/texture_02.png",
+    "model/moc/shizuku.1024/texture_03.png",
+    "model/moc/shizuku.1024/texture_04.png",
+    "model/moc/shizuku.1024/texture_05.png"
+  ],
+  "physics": "model/shizuku.physics.json",
+  "pose": "model/shizuku.pose.json",
+  "expressions": [
+    {
+      "name": "f01",
+      "file": "model/exp/f01.exp.json"
+    },
+    {
+      "name": "f02",
+      "file": "model/exp/f02.exp.json"
+    },
+    {
+      "name": "f03",
+      "file": "model/exp/f03.exp.json"
+    },
+    {
+      "name": "f04",
+      "file": "model/exp/f04.exp.json"
+    }
+  ],
+  "layout": {
+    "center_x": 0,
+    "y": 1.2,
+    "width": 2.4
+  },
+  "hit_areas": [
+    {
+      "name": "head",
+      "id": "D_REF.HEAD"
+    },
+    {
+      "name": "body",
+      "id": "D_REF.BODY"
+    }
+  ],
+  "motions": {
+    "idle": [
+      {
+        "file": "model/mtn/idle_00.mtn",
+        "fade_in": 2000,
+        "fade_out": 2000
+      },
+      {
+        "file": "model/mtn/idle_01.mtn",
+        "fade_in": 2000,
+        "fade_out": 2000
+      },
+      {
+        "file": "model/mtn/idle_02.mtn",
+        "fade_in": 2000,
+        "fade_out": 2000
+      }
+    ],
+    "tap_body": [
+      {
+        "file": "model/mtn/tapBody_00.mtn",
+        "sound": "model/snd/tapBody_00.mp3"
+      },
+      {
+        "file": "model/mtn/tapBody_01.mtn",
+        "sound": "model/snd/tapBody_01.mp3"
+      },
+      {
+        "file": "model/mtn/tapBody_02.mtn",
+        "sound": "model/snd/tapBody_02.mp3"
+      },
+      {
+        "file": "model/mtn/pinchIn_00.mtn",
+        "sound": "model/snd/pinchIn_00.mp3"
+      },
+      {
+        "file": "model/mtn/pinchIn_01.mtn",
+        "sound": "model/snd/pinchIn_01.mp3"
+      },
+      {
+        "file": "model/mtn/pinchIn_02.mtn",
+        "sound": "model/snd/pinchIn_02.mp3"
+      },
+      {
+        "file": "model/mtn/pinchOut_00.mtn",
+        "sound": "model/snd/pinchOut_00.mp3"
+      },
+      {
+        "file": "model/mtn/pinchOut_01.mtn",
+        "sound": "model/snd/pinchOut_01.mp3"
+      },
+      {
+        "file": "model/mtn/pinchOut_02.mtn",
+        "sound": "model/snd/pinchOut_02.mp3"
+      },
+      {
+        "file": "model/mtn/shake_00.mtn",
+        "sound": "model/snd/shake_00.mp3",
+        "fade_in": 500
+      },
+      {
+        "file": "model/mtn/shake_01.mtn",
+        "sound": "model/snd/shake_01.mp3",
+        "fade_in": 500
+      },
+      {
+        "file": "model/mtn/shake_02.mtn",
+        "sound": "model/snd/shake_02.mp3",
+        "fade_in": 500
+      },
+      {
+        "file": "model/mtn/flickHead_00.mtn",
+        "sound": "model/snd/flickHead_00.mp3"
+      },
+      {
+        "file": "model/mtn/flickHead_01.mtn",
+        "sound": "model/snd/flickHead_01.mp3"
+      },
+      {
+        "file": "model/mtn/flickHead_02.mtn",
+        "sound": "model/snd/flickHead_02.mp3"
+      }
+    ],
+    "flick_head": [
+      {
+        "file": "model/mtn/flickHead_00.mtn",
+        "sound": "model/snd/flickHead_00.mp3"
+      },
+      {
+        "file": "model/mtn/flickHead_01.mtn",
+        "sound": "model/snd/flickHead_01.mp3"
+      },
+      {
+        "file": "model/mtn/flickHead_02.mtn",
+        "sound": "model/snd/flickHead_02.mp3"
+      },
+      {
+        "file": "model/mtn/shake_00.mtn",
+        "sound": "model/snd/shake_00.mp3",
+        "fade_in": 500
+      },
+      {
+        "file": "model/mtn/shake_01.mtn",
+        "sound": "model/snd/shake_01.mp3",
+        "fade_in": 500
+      },
+      {
+        "file": "model/mtn/shake_02.mtn",
+        "sound": "model/snd/shake_02.mp3",
+        "fade_in": 500
+      }
+    ]
+  }
+}
