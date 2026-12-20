@@ -1,0 +1,56 @@
+name: Build Shizuku Live2D runtime
+
+on:
+  push:
+    branches:
+      - fix/shizuku-native-motions-audio
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout blog
+        uses: actions/checkout@v4
+        with:
+          ref: fix/shizuku-native-motions-audio
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '14'
+          cache: ''
+
+      - name: Build patched upstream widget
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone https://github.com/xiazeyu/live2d-widget.js.git /tmp/live2d-widget
+          cd /tmp/live2d-widget
+          git checkout fa376e2414207e55afa1364cb430cf3553e8539c
+          python3 "$GITHUB_WORKSPACE/scripts/patch-shizuku-widget.py"
+          npm install --no-audit --no-fund
+          npm run build:prod
+          mkdir -p "$GITHUB_WORKSPACE/assets/live2d/shizuku-widget"
+          cp lib/L2Dwidget*.js "$GITHUB_WORKSPACE/assets/live2d/shizuku-widget/"
+          test -s "$GITHUB_WORKSPACE/assets/live2d/shizuku-widget/L2Dwidget.min.js"
+          test -s "$GITHUB_WORKSPACE/assets/live2d/shizuku-widget/L2Dwidget.0.min.js"
+
+      - name: Commit generated runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/live2d/shizuku-widget
+          if git diff --cached --quiet; then
+            echo "Runtime bundle is already up to date."
+          else
+            git commit -m "Build patched Shizuku Live2D runtime"
+            git push origin HEAD:fix/shizuku-native-motions-audio
+          fi
