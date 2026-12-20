@@ -116,8 +116,35 @@
         function onReady() {
           cleanup();
           var widget = getWidget();
-          if (widget) widget.dataset.modelReady = 'true';
-          resolve();
+          var canvas = document.getElementById('shizuku-live2d-canvas');
+          if (!widget || !canvas) {
+            reject(new Error('Shizuku model loaded without its widget or canvas'));
+            return;
+          }
+
+          var nextFrame = window.requestAnimationFrame || function (callback) {
+            return window.setTimeout(callback, 16);
+          };
+          nextFrame(function () {
+            nextFrame(function () {
+              var rect = canvas.getBoundingClientRect();
+              var gl = canvas.getContext('webgl2') ||
+                canvas.getContext('webgl') ||
+                canvas.getContext('experimental-webgl2') ||
+                canvas.getContext('experimental-webgl') ||
+                canvas.getContext('webkit-3d') ||
+                canvas.getContext('moz-webgl');
+
+              if (!rect.width || !rect.height || !gl) {
+                reject(new Error('Shizuku model loaded but its WebGL canvas is not renderable'));
+                return;
+              }
+
+              widget.dataset.modelReady = 'true';
+              widget.dataset.rendererReady = 'true';
+              resolve();
+            });
+          });
         }
 
         cancel = function () {
