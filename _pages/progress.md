@@ -1,4 +1,5 @@
 ---
+published: false
 title: "成长记录"
 permalink: /progress/
 author_profile: false
