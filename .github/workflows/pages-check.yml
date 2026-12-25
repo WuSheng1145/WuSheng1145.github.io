@@ -25,3 +25,48 @@ jobs:
             if test -e "_site/$path"; then echo "Unexpected $path"; exit 1; fi
           done
           node --check _site/assets/js/lunr/lunr-store.js
+      - name: One-off browser verification for PR 30
+        run: |
+          python3 -m pip install --quiet playwright==1.56.0
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory _site >/dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          python3 -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from collections import Counter
+          with sync_playwright() as p:
+           b=p.chromium.launch(channel="chrome",args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
+           for mode in ['Pixel 5', 'Desktop Chrome']:
+            page=b.new_page(**p.devices[mode])
+            errors=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            page.on('console',lambda m:print('Browser:',m.text[:150]) if m.type=='error' else None)
+            req=Counter()
+            page.on('request',lambda r:req.update([r.url.split('/')[-1]]))
+            page.add_init_script('window.hits=[];for(let name of ["interaction","voice-motion-start","audio-playing"]) addEventListener("shizuku:"+name,e=>hits.push([name,e.detail]))')
+            page.goto('http://127.0.0.1:8765/')
+            def ready():
+             page.wait_for_selector('#shizuku-frame[data-ready]',timeout=14000)
+             assert page.locator('#shizuku-frame').count()==1
+             return page.frame(url='**/widget.html')
+            fr=ready()
+            print('QA',mode,'ready',fr.locator("canvas").count(),'duplicates',[(k,n) for k,n in req.items() if n>1 and k.endswith(('.mtn','.mp3'))])
+            box=page.locator('#shizuku-frame').bounding_box()
+            print('QA location',box)
+            press=page.touchscreen.tap if mode=='Pixel 5' else page.mouse.click
+            def touch(y):
+             press(box['x']+box['width']*.50,box['y']+box['height']*y)
+             page.wait_for_timeout(160)
+            for y in [.20,.3,.4,.5,.6,.7,.8,.9]:
+             touch(y)
+             print('QA tap',y,fr.evaluate('hits.splice(0)'))
+            print('QA errors',errors)
+            page.locator('#kanban-toggle').click()
+            assert page.locator('#shizuku-frame').count()==0
+            page.reload()
+            assert page.locator('#kanban-toggle').inner_text()=='显示'
+            page.locator('#kanban-toggle').click()
+            ready()
+            print('QA',mode,'reopen ok')
+            page.close()
+           b.close()
+          PY
