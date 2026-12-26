@@ -4,14 +4,19 @@ A personal OI learning notebook built with Jekyll and Minimal Mistakes.
 
 ## Local preview
 
-Requirements: Ruby, Bundler and Git.
+Install Ruby 3.3, Bundler and Git. On Windows use RubyInstaller with Devkit. The Gemfile targets the GitHub Pages 232 build environment and includes time zone data for Windows.
 
 ```bash
 bundle install
 bundle exec jekyll serve
 ```
 
-Open http://127.0.0.1:4000.
+Open http://127.0.0.1:4000. To check the output without running a server, use
+`bundle exec jekyll build`. A mirror, if needed, belongs in your local
+Bundler configuration. Keep only RubyGems as the global source in Gemfile.
+
+Pull requests to master run the GitHub Pages build without publishing.
+The site is deployed separately by GitHub Pages after merge.
 
 ## Writing a solution
 
@@ -39,6 +44,18 @@ A reusable outline is available in `_drafts/oi-solution-template.md`.
 
 Recommended structure: 题意简述 → 思路分析 → 正确性证明 → 复杂度分析 → 参考代码 → 复盘。
 
-## Theme
+## Site structure
 
-The site uses the Minimal Mistakes Jekyll remote theme. Visual customizations live in `assets/css/main.scss`, and the homepage is implemented in `_layouts/home.html`.
+The repository contains its own copy of Minimal Mistakes. Jekyll builds
+from the local layouts, includes and Sass. The homepage in
+`_layouts/home.html` uses the post count configured in `_config.yml`.
+The archive, categories and tags are indexes of the same posts.
+Training, gallery and contest pages remain unpublished.
+
+Chinese search reuses the theme's post store to match literal terms in
+titles, tags, categories and body text. Separate multiple terms with spaces.
+Code blocks use `assets/js/copy-code.js` for clipboard status.
+
+Font Awesome Free 6.7.2 is served locally with WOFF2 fonts. See the
+[license](assets/fontawesome/LICENSE.txt). The local CSS omits TTF fallbacks.
+For the model and runtime see [Shizuku](assets/live2d/README.md).

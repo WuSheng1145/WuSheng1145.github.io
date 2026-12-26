@@ -1,29 +1,15 @@
-# Tororo & Hijiki model assets
+# Shizuku
 
-Place the official runtime folders from the Live2D sample archive here:
+页面只启用一个 Shizuku。入口位于 `_includes/footer/custom.html`，由
+`assets/js/shizuku.js` 控制显隐和重试。运行库、模型、动作和语音都从本站加载。
+原有的 Tororo 和 Hijiki 目录保留在 Git 中，已从 Jekyll 输出排除。
 
-```
-assets/live2d/
-  tororo/
-    runtime/
-      tororo.model3.json
-      tororo.moc3
-      tororo.physics3.json
-      tororo.pose3.json
-      tororo.cdi3.json
-      tororo.2048/texture_00.png
-      motion/*.motion3.json
-  hijiki/
-    runtime/
-      hijiki.model3.json
-      hijiki.moc3
-      hijiki.physics3.json
-      hijiki.pose3.json
-      hijiki.cdi3.json
-      hijiki.2048/texture_00.png
-      motion/*.motion3.json
-```
+- `widget.html` 和 `widget.js` 在同源子页面内初始化模型，避免给博客正文绑定触摸事件。
+- 收起或页面切入后台会停止音频并销毁子页面。重新显示时创建一个新实例。
+  浏览器允许本地存储时会记住收起偏好。
+- 运行库加载模型、纹理和动作后，取样检查实际绘制出的画面。画面全透明、WebGL
+  上下文丢失或加载超时时，可以点“重试”单独重载组件。
+- `shizuku/live2d.json` 中的路径相对于该文件。不同分组共享的动作和语音使用同一份资源。
+  本地预览请使用 HTTP 服务。
 
-The website loader expects these exact relative paths. The original editor project files (`.cmo3`, `.can3`) are not needed for browser display.
-
-Cubism Core is loaded from Live2D's official web-hosting endpoint; it is not copied into this repository.
+模型和运行库来源见 [运行库说明](runtime/README.md)。

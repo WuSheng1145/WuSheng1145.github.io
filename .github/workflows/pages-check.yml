@@ -86,6 +86,7 @@ jobs:
             assert len(taps)==8 and taps[0]=='head' and taps[-1]=='body' and sounds==motions and sounds
             assert all(n not in sounds[max(0,i-3):i] for i,n in enumerate(sounds))
             button=page.locator('#kanban-toggle')
+            print('QA Button',button.bounding_box(), 'frame',box, 'style',button.evaluate("(el)=>[getComputedStyle(el).zIndex,getComputedStyle(el).position]"))
             button.click()
             assert page.locator('#shizuku-frame').count()==0
             page.reload()

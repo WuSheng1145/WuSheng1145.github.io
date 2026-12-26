@@ -333,7 +333,7 @@ pre .clipboard-copy-button.copy-failed { color: #ff9999; opacity: 1; }
 #shizuku-frame {
   position: fixed;
   z-index: 99999;
-  right: 12px;
+  right: 36px;
   bottom: 12px;
   width: 170px;
   height: 340px;
@@ -347,7 +347,7 @@ pre .clipboard-copy-button.copy-failed { color: #ff9999; opacity: 1; }
 #shizuku-frame[data-ready] { opacity: .92; pointer-events: auto; }
 #shizuku-frame[data-ready]:hover { opacity: 1; }
 @media (max-width: 640px) {
-  #shizuku-frame { transform: scale(.78); right: 10px; bottom: 6px; }
+  #shizuku-frame { transform: scale(.78); bottom: 6px; }
 }
 @media (max-height: 380px) {
   #shizuku-frame { transform: scale(.66); bottom: 4px; }
@@ -361,7 +361,9 @@ pre .clipboard-copy-button.copy-failed { color: #ff9999; opacity: 1; }
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 25px;
+  box-sizing: border-box;
+  margin: 0;
+  width: 28px;
   min-height: 48px;
   padding: .32rem .24rem;
   border: 1px solid #d8e0d5;
@@ -391,7 +393,6 @@ pre .clipboard-copy-button.copy-failed { color: #ff9999; opacity: 1; }
 @media (max-width: 640px) {
   .kanban-toggle {
     bottom: 78px;
-    min-width: 28px;
     min-height: 42px;
     padding: .28rem .2rem;
     font-size: .58rem;
