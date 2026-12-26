@@ -7,7 +7,7 @@ layout: default
     <div class="hero-copy">
       <p class="eyebrow"><span class="status-dot"></span> HIGH SCHOOL OIer · C++ · ALGORITHM</p>
       <h1>把问题想清楚，<br><span>把过程写下来。</span></h1>
-      <p class="hero-description">你好，我是 Runfeng。一名正在学习算法与信息学竞赛的高中生。这里收录我的题解与算法笔记，也记录一些学习之外的想法。</p>
+      <p class="hero-description">你好，我是 Runfeng。一名正在学习算法与信息学竞赛的高中生。这里收录我的题解与算法笔记。</p>
       <div class="hero-actions">
         <a class="action-primary" href="{{ '/year-archive/' | relative_url }}">浏览题解 <span aria-hidden="true">↗</span></a>
         <a class="action-secondary" href="{{ '/about/' | relative_url }}">关于我</a>
@@ -25,21 +25,29 @@ layout: default
       <div><p class="eyebrow">SOLUTION NOTES</p><h2>题解与算法笔记</h2></div>
       <a class="text-link" href="{{ '/year-archive/' | relative_url }}">全部题解 <span aria-hidden="true">→</span></a>
     </div>
-    {% assign posts = site.posts %}
+    {% assign posts = paginator.posts | default: site.posts %}
     {% if posts.size > 0 %}
       <div class="post-list">
-        {% for post in posts limit: 8 %}
+        {% for post in posts %}
           <article class="post-row">
             <div class="post-date"><span>{{ post.date | date: "%Y" }}</span><strong>{{ post.date | date: "%m.%d" }}</strong></div>
             <div class="post-main">
-              <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-              {% if post.excerpt %}<p>{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>{% endif %}
-              <div class="post-tags">{% for category in post.categories limit: 2 %}<span>{{ category }}</span>{% endfor %}{% for tag in post.tags limit: 2 %}<span>{{ tag }}</span>{% endfor %}</div>
+              <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a></h3>
+              {% if post.excerpt %}<p>{{ post.excerpt | strip_html | strip_newlines | truncate: 150 | escape_once }}</p>{% endif %}
+              <div class="post-tags">
+                {% for category in post.categories limit: 2 %}
+                  <a class="post-category" href="{{ site.category_archive.path | relative_url }}#{{ category | slugify }}">{{ category | escape }}</a>
+                {% endfor %}
+                {% for tag in post.tags limit: 2 %}
+                  <a href="{{ site.tag_archive.path | relative_url }}#{{ tag | slugify }}">#{{ tag | escape }}</a>
+                {% endfor %}
+              </div>
             </div>
-            <a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="阅读 {{ post.title }}">↗</a>
+            <a class="post-arrow" href="{{ post.url | relative_url }}" aria-label="阅读 {{ post.title | escape_once }}">↗</a>
           </article>
         {% endfor %}
       </div>
+      {% include paginator.html %}
     {% else %}
       <div class="empty-state"><span class="empty-mark">01 / START</span><h3>第一篇认真写下的题解，正在路上。</h3><p>这里会逐渐积累算法笔记、题目推导和代码实现。比起追求数量，我更希望每篇记录都能讲清楚一个问题。</p></div>
     {% endif %}

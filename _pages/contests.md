@@ -1,4 +1,5 @@
 ---
+published: false
 title: "竞赛复盘"
 permalink: /contests/
 author_profile: false

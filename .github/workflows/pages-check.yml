@@ -1,0 +1,29 @@
+name: Check Pages build
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
+      - name: Check public pages and assets
+        run: |
+          for file in index.html about/index.html year-archive/index.html categories/index.html tags/index.html assets/css/main.css assets/fontawesome/css/all.min.css assets/live2d/widget.html assets/live2d/shizuku/live2d.json; do
+            test -s "_site/$file" || { echo "Missing $file"; exit 1; }
+          done
+          for path in contests gallery progress training-log-template assets/live2d/hijiki assets/live2d/tororo staticman.yml; do
+            if test -e "_site/$path"; then echo "Unexpected $path"; exit 1; fi
+          done
+          for script in js/lunr/lunr-store.js js/lunr/lunr-zh.js js/copy-code.js js/shizuku.js live2d/widget.js live2d/runtime/L2Dwidget.min.js live2d/runtime/L2Dwidget.0.min.js; do
+            node --check "_site/assets/$script"
+          done

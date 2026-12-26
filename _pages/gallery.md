@@ -1,4 +1,5 @@
 ---
+published: false
 title: "学习记录"
 permalink: /gallery/
 author_profile: false

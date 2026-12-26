@@ -1,4 +1,4 @@
-remote_theme: "mmistakes/minimal-mistakes"
+# Minimal Mistakes is vendored in _layouts, _includes, _sass and assets.
 minimal_mistakes_skin: "default"
 
 locale: "zh-CN"
@@ -6,7 +6,7 @@ title: "Runfeng's Blog"
 title_separator: "·"
 subtitle: "把问题想清楚，把过程写下来。"
 name: "Runfeng Zhou"
-description: "一名高中 OIer 的算法学习记录：题解、算法笔记与竞赛复盘。"
+description: "一名高中 OIer 的信息学竞赛题解与算法笔记。"
 url: "https://wusheng1145.github.io"
 baseurl: ""
 repository: "WuSheng1145/WuSheng1145.github.io"
@@ -48,6 +48,13 @@ exclude:
   - vendor
   - node_modules
   - Gemfile
+  - Gemfile.lock
+  - staticman.yml
+  - assets/images/temp
+  - assets/live2d/hijiki
+  - assets/live2d/tororo
+  - assets/live2d/README.md
+  - assets/live2d/runtime/README.md
   - package.json
   - package-lock.json
   - README.md

@@ -7,6 +7,11 @@
   <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
 {% endif %}
 
+{% if site.enable_copy_code_button %}
+  {% comment %}Use local async clipboard handling in place of the theme's opt-in handler.{% endcomment %}
+  <script defer src="{{ '/assets/js/copy-code.js' | relative_url }}"></script>
+{% endif %}
+
 {% if site.search == true or page.layout == "search" %}
   {%- assign search_provider = site.search_provider | default: "lunr" -%}
   {%- case search_provider -%}

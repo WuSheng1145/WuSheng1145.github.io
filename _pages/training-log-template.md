@@ -1,4 +1,5 @@
 ---
+published: false
 title: "训练日志模板"
 permalink: /training-log-template/
 author_profile: false

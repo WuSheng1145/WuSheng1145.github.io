@@ -1,5 +1,9 @@
 {% assign locale = include.locale | default: site.locale %}
 {% assign lang = locale | slice: 0,2 | default: "en" %}
+{% if lang == "zh" %}
+  <script defer src="{{ '/assets/js/lunr/lunr-store.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/lunr/lunr-zh.js' | relative_url }}"></script>
+{% else %}
 {% case lang %}
 {% when "gr" %}
   {% assign lang = "gr" %}
@@ -9,3 +13,4 @@
 <script src="{{ '/assets/js/lunr/lunr.min.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/lunr/lunr-store.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/lunr/lunr-' | append: lang | append: '.js' | relative_url }}"></script>
+{% endif %}
