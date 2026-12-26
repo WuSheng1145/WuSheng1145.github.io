@@ -15,6 +15,11 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+      - name: Add nine disposable posts to the runner for pagination checks
+        run: |
+          for n in {1..9}; do
+            printf -- '---\ntitle: "Test %s"\ntags: ["C++"]\ncategories: ["题解"]\n---\n用滑动窗口解题。\n' "$n" > "_posts/2026-08-0$n-sample-$n.md"
+          done
       - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
       - name: Check public pages and assets
         run: |
@@ -33,40 +38,94 @@ jobs:
           python3 -u - <<'PY'
           from playwright.sync_api import sync_playwright
           from collections import Counter
+          from urllib.parse import urlsplit, unquote, urljoin
+          from pathlib import Path
+          import re
+          root='http://127.0.0.1:8765/'
+          broken=set()
+          for file in Path('_site').rglob('*.html'):
+           url=root+file.relative_to('_site').as_posix()
+           for link in re.findall(r'(?:href|src)="([^"]+)"', file.read_text()):
+            target=urlsplit(urljoin(url,link))
+            if target.hostname not in ['127.0.0.1','wusheng1145.github.io']:continue
+            dst=Path('_site',unquote(target.path.lstrip('/')))
+            if dst.is_dir():dst=dst/'index.html'
+            if not dst.exists():broken.add(link)
+            elif target.fragment and dst.suffix=='.html' and 'id="'+unquote(target.fragment)+'"' not in dst.read_text():broken.add(link)
+          print('QA bad links:',sorted(broken)[:12])
           with sync_playwright() as p:
            b=p.chromium.launch(channel="chrome",args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
-           for mode in ['Pixel 5', 'Desktop Chrome']:
+           for mode in ['Pixel 5','Desktop Chrome']:
             page=b.new_page(**p.devices[mode])
+            page.set_default_timeout(12000)
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
-            page.on('console',lambda m:print('Browser:',m.text[:150]) if m.type=='error' else None)
+            page.on('console',lambda m:print('Browser:',m.text[:125],m.location.get('url','')[:130]) if m.type=='error' else None)
+            page.on('response',lambda r:print('QA failed request',r.url,r.status) if r.status>=400 else None)
             req=Counter()
             page.on('request',lambda r:req.update([r.url.split('/')[-1]]))
-            page.add_init_script('window.hits=[];for(let name of ["interaction","voice-motion-start","audio-playing"]) addEventListener("shizuku:"+name,e=>hits.push([name,e.detail]))')
-            page.goto('http://127.0.0.1:8765/')
+            page.add_init_script('window.hits=[];for(let name of ["interaction","voice-motion-start","audio-playing"]) addEventListener("shizuku:"+name,e=>hits.push([name,e.detail,performance.now()]))')
+            page.goto(root)
             def ready():
-             page.wait_for_selector('#shizuku-frame[data-ready]',timeout=14000)
+             page.wait_for_selector('#shizuku-frame[data-ready]')
              assert page.locator('#shizuku-frame').count()==1
              return page.frame(url='**/widget.html')
             fr=ready()
-            print('QA',mode,'ready',fr.locator("canvas").count(),'duplicates',[(k,n) for k,n in req.items() if n>1 and k.endswith(('.mtn','.mp3'))])
+            print('QA',mode,'ready',fr.locator("canvas").count(),'files',len([k for k in req if k.endswith(('.mtn','.mp3'))]),'duplicates',[(k,n) for k,n in req.items() if n>1 and k.endswith(('.mtn','.mp3'))])
             box=page.locator('#shizuku-frame').bounding_box()
-            print('QA location',box)
             press=page.touchscreen.tap if mode=='Pixel 5' else page.mouse.click
             def touch(y):
              press(box['x']+box['width']*.50,box['y']+box['height']*y)
              page.wait_for_timeout(160)
-            for y in [.20,.3,.4,.5,.6,.7,.8,.9]:
-             touch(y)
-             print('QA tap',y,fr.evaluate('hits.splice(0)'))
-            print('QA errors',errors)
-            page.locator('#kanban-toggle').click()
+            for y in [.30,.36,.70,.73,.7,.8,.75,.7]:touch(y)
+            hits=fr.evaluate('hits.splice(0)')
+            taps=[e[1]['area'] for e in hits if e[0]=='interaction']
+            sounds=[e[1]['sound'] for e in hits if e[0]=='audio-playing']
+            motions=[e[1]['sound'] for e in hits if e[0]=='voice-motion-start']
+            print('QA taps',taps,'audio',len(sounds),'paired',sounds==motions)
+            assert len(taps)==8 and taps[0]=='head' and taps[-1]=='body' and sounds==motions and sounds
+            assert all(n not in sounds[max(0,i-3):i] for i,n in enumerate(sounds))
+            button=page.locator('#kanban-toggle')
+            button.click()
             assert page.locator('#shizuku-frame').count()==0
             page.reload()
-            assert page.locator('#kanban-toggle').inner_text()=='显示'
-            page.locator('#kanban-toggle').click()
+            assert button.inner_text()=='显示'
+            page.route('**/shizuku/live2d.json',lambda r:r.abort(),times=1)
+            button.click()
+            page.get_by_role('button',name='重试加载看板娘').wait_for()
+            button.click()
             ready()
-            print('QA',mode,'reopen ok')
+            button.click()
+            page.evaluate("()=>{let t=document.getElementById('kanban-toggle'); t.click();t.click()}")
+            page.wait_for_timeout(300)
+            assert button.inner_text()=='显示'
+            print('QA',mode,'retry and hide while loading ok')
+            first=page.locator('.post-main h3').all_text_contents()
+            print('QA first',first)
+            page.locator('nav.pagination').get_by_text('下一页').click()
+            second=page.locator('.post-main h3').all_text_contents()
+            print('QA page 2',second)
+            assert len(first)==8 and len(second)==2 and len(set(first+second))==10
+            page.locator('.search__toggle').click()
+            field=page.locator('input#search')
+            for term, expected in [('第一篇博客',1),('HELLO 随笔',1),('滑动窗口 C++',9),('空结果-test',0)]:
+             field.fill(term)
+             found=page.locator('#results a').count()
+             print('QA search',term,found)
+             assert found==expected
+            field.fill('Hello World')
+            page.locator('#results a').first.click()
+            copy=page.locator('.clipboard-copy-button')
+            page.context.grant_permissions(['clipboard-read','clipboard-write'])
+            copy.click()
+            page.locator('button.copied').wait_for()
+            assert '#include' in page.evaluate('navigator.clipboard.readText()')
+            page.evaluate('''()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}});document.execCommand=()=>false}''')
+            copy.click()
+            page.locator('button.copy-failed').wait_for()
+            assert page.locator('button.copied').count()==0
+            print('QA clipboard success and failure ok, page errors:',errors)
+            assert not errors
             page.close()
            b.close()
           PY

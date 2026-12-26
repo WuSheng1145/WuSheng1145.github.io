@@ -80,7 +80,7 @@ a:hover { color: #174c3c; }
 .post-main h3 a:hover { color: var(--green); }
 .post-main p { margin: .2rem 0 .5rem; color: var(--muted); font-size: .88rem; }
 .post-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-.post-tags span { padding: .12rem .48rem; background: var(--green-soft); border-radius: 3px; color: var(--green); font: .66rem/1.7 var(--mono); }
+.post-tags a { text-decoration: none; padding: .12rem .48rem; background: var(--green-soft); border-radius: 3px; color: var(--green); font: .66rem/1.7 var(--mono); }
 .post-arrow { color: #91a19a; font-size: 1.15rem; text-align: right; text-decoration: none; }
 .empty-state { padding: 2.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .empty-mark { color: var(--green); font: .72rem var(--mono); letter-spacing: .1em; }
@@ -210,7 +210,7 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .post-date { font-size: .68rem; }
 .post-main h3 { font-family: var(--serif); font-size: 1.18rem; font-weight: 700; }
 .post-main p { max-width: 760px; line-height: 1.8; }
-.post-tags span { border: 1px solid #dce8df; background: #edf3ed; }
+.post-tags a { border: 1px solid #dce8df; background: #edf3ed; }
 .topic-grid { gap: 1.15rem; }
 .topic-card {
   min-height: 245px;
@@ -295,6 +295,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 
 
+
+.post-tags a:hover, .post-tags a:focus-visible { text-decoration: underline; }
+.post-main, .archive__item { overflow-wrap: anywhere; }
+pre .clipboard-copy-button:focus-visible { outline: 2px solid #9cdcfe; opacity: 1; }
+pre .clipboard-copy-button.copy-failed { color: #ff9999; opacity: 1; }
 
 .post-tags .post-category {
   color: #804228;
