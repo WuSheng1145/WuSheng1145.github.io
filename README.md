@@ -4,7 +4,7 @@ A personal OI learning notebook built with Jekyll and Minimal Mistakes.
 
 ## Local preview
 
-Install Ruby 3.3, Bundler and Git. On Windows use RubyInstaller with Devkit. The Gemfile targets the GitHub Pages 232 build environment and includes time zone data for Windows.
+Install Ruby 3.3, Bundler and Git. On Windows use RubyInstaller with Devkit. The project targets GitHub Pages 232. The lockfile includes the Windows x64 UCRT platform, and the Gemfile includes time zone data for Windows.
 
 ```bash
 bundle install
