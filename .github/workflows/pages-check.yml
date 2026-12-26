@@ -15,12 +15,16 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-          ref: 226741ad74ca667837bb6cb1a5b24f2960be6f78
-      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
-      - run: cp _site/assets/css/main.css "$RUNNER_TEMP/previous.css"
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          path: .previous
+          ref: 226741ad74ca667837bb6cb1a5b24f2960be6f78
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
+        with:
+          source: ./.previous
+          destination: ./.old-site
+      - run: cp .old-site/assets/css/main.css "$RUNNER_TEMP/previous.css"
       - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
       - name: Check public pages and assets
         run: |
