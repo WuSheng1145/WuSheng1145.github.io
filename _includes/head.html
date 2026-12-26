@@ -14,8 +14,38 @@
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
 
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% comment %}Keep the widget out of the document flow even if a previous stylesheet is cached.{% endcomment %}
+<style id="shizuku-position">
+  #shizuku-frame, #kanban-toggle {
+    position: fixed;
+    top: auto;
+    left: auto;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  #shizuku-frame {
+    right: 36px;
+    bottom: 12px;
+    z-index: 99999;
+    width: 170px;
+    height: 340px;
+    border: 0;
+    background: transparent;
+    transform-origin: bottom right;
+    pointer-events: none;
+    opacity: 0;
+  }
+  #shizuku-frame[data-ready] { pointer-events: auto; opacity: .92; }
+  #kanban-toggle { right: 4px; bottom: 108px; z-index: 100001; width: 28px; writing-mode: vertical-rl; }
+  @media (max-width: 640px) {
+    #shizuku-frame { transform: scale(.78); bottom: 6px; }
+    #kanban-toggle { bottom: 78px; }
+  }
+  @media (max-height: 380px) {
+    #shizuku-frame { transform: scale(.66); bottom: 4px; }
+  }
+</style>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.github.build_revision | default: site.time | url_encode }}">
 <link rel="stylesheet" href="{{ '/assets/fontawesome/css/all.min.css' | relative_url }}">
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
 
