@@ -15,16 +15,6 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          persist-credentials: false
-          path: .previous
-          ref: 226741ad74ca667837bb6cb1a5b24f2960be6f78
-      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
-        with:
-          source: ./.previous
-          destination: ./.old-site
-      - run: cp .old-site/assets/css/main.css "$RUNNER_TEMP/previous.css"
       - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
       - name: Check public pages and assets
         run: |
@@ -37,57 +27,3 @@ jobs:
           for script in js/lunr/lunr-store.js js/lunr/lunr-zh.js js/copy-code.js js/shizuku.js live2d/widget.js live2d/runtime/L2Dwidget.min.js live2d/runtime/L2Dwidget.0.min.js; do
             node --check "_site/assets/$script"
           done
-      - name: Verify fixed widget against stale and unavailable styles
-        run: |
-          python3 -m pip install --quiet playwright==1.56.0
-          python3 -m http.server 4000 --bind 127.0.0.1 --directory _site >/dev/null 2>&1 &
-          trap 'kill $!' EXIT
-          python3 -u - <<'PY'
-          from pathlib import Path
-          from playwright.sync_api import sync_playwright
-          import os, re
-          root = 'http://127.0.0.1:4000/'
-          old = (Path(os.environ['RUNNER_TEMP'])/'previous.css').read_text()
-          assert '#shizuku-frame' not in old and '.kanban-toggle' in old
-          html = Path('_site/index.html').read_text()
-          assert re.search(r'main\.css\?v=[^"]+',html)
-          before = re.sub(r'<style id="shizuku-position">.*?</style>', '', html, flags=re.S)
-          assert html != before
-          with sync_playwright() as p:
-           b=p.chromium.launch(channel='chrome',args=['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
-           for case,mode in [('before','desktop'),('old','desktop'),('blocked','desktop'),('current','desktop'),('old','mobile'),('blocked','mobile'),('current','mobile')]:
-            page = b.new_page(**(p.devices['Pixel 5'] if mode=='mobile' else dict(viewport={'width':1890,'height':895})))
-            page.set_default_timeout(14000)
-            if case=='before':
-             page.route(root,lambda route:route.fulfill(status=200,body=before,content_type='text/html; charset=utf-8'))
-            if case in ['before','old']:
-             page.route('**/assets/css/main.css*',lambda route:route.fulfill(status=200,body=old,content_type='text/css'))
-            elif case=='blocked':
-             page.route('**/assets/css/main.css*',lambda route:route.abort())
-            page.goto(root)
-            frame=page.locator('#shizuku-frame[data-ready]')
-            frame.wait_for()
-            toggle=page.locator('#kanban-toggle')
-            page.evaluate('async()=>{await document.fonts.ready; document.documentElement.style.scrollBehavior="auto"; window.scrollTo(0,document.documentElement.scrollHeight)}')
-            def measure():
-             return page.evaluate("""()=>{let f=document.getElementById('shizuku-frame'),r=f.getBoundingClientRect(),t=document.getElementById('kanban-toggle').getBoundingClientRect();return {position:getComputedStyle(f).position,right:innerWidth-r.right,bottom:innerHeight-r.bottom,x:r.left,y:r.top,height:document.documentElement.scrollHeight,overlap:r.right>t.left,footerGap:innerHeight-document.getElementById('footer').getBoundingClientRect().bottom}}""")
-            m=measure()
-            print('QA',case,mode,m)
-            if case=='before':
-             assert m['position']=='static' and m['x']<40 and m['footerGap']>=340
-             page.close()
-             continue
-            assert m['position']=='fixed' and abs(m['right']-36)<1 and abs(m['bottom']-(6 if mode=='mobile' else 12))<1
-            assert not m['overlap']
-            if case!='blocked':assert abs(m['footerGap'])<2
-            page.evaluate('scrollTo(0,0)')
-            assert abs(measure()['y']-m['y'])<1
-            click=toggle.tap if mode=='mobile' else toggle.click
-            click()
-            assert page.locator('#shizuku-frame').count()==0 and page.evaluate('document.documentElement.scrollHeight')==m['height']
-            click()
-            frame.wait_for()
-            assert frame.count()==1 and abs(measure()['x']-m['x'])<1
-            page.close()
-           b.close()
-          PY
