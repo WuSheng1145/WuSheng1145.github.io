@@ -15,6 +15,27 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+      - name: Resolve the dependencies available in the Pages image
+        run: |
+          mkdir "$RUNNER_TEMP/preview"
+          grep -v 'gem "tzinfo-data"' Gemfile > "$RUNNER_TEMP/preview/Gemfile"
+          docker run --rm --entrypoint sh -v "$RUNNER_TEMP/preview:/preview" -w /preview ghcr.io/actions/jekyll-build-pages:v1.0.13 -c 'bundle lock --local --gemfile /preview/Gemfile'
+          cp "$RUNNER_TEMP/preview/Gemfile.lock" Gemfile.lock
+          echo BEGIN_IMAGE_LOCK
+          base64 Gemfile.lock
+          echo END_IMAGE_LOCK
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e
+        with:
+          ruby-version: '3.3'
+          bundler: '2.6.9'
+      - name: Resolve Windows packages and check the preview build
+        run: |
+          bundle lock --add-platform x64-mingw-ucrt
+          echo BEGIN_LOCK
+          base64 Gemfile.lock
+          echo END_LOCK
+          bundle install --jobs 4
+          bundle exec jekyll build --destination "$RUNNER_TEMP/site"
       - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
       - name: Check public pages and assets
         run: |
