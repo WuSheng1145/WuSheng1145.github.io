@@ -126,10 +126,10 @@ a:hover { color: #174c3c; }
 
 @media (max-width: 800px) {
   .home-shell { padding: 1.5rem 1.2rem 0; }
-  .home-hero { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0 3.5rem; }
+  .home-hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 3rem 0 3.5rem; }
   .hero-aside { min-height: 190px; }
   .hero-glyph { font-size: 6rem; }
-  .topic-grid { grid-template-columns: 1fr; }
+  .topic-grid { grid-template-columns: minmax(0, 1fr); }
   .topic-card { min-height: 190px; }
 }
 @media (max-width: 560px) {
@@ -194,7 +194,7 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
   box-shadow: 12px 12px 0 rgba(40, 102, 83, .055);
 }
 .hero-glyph { font-size: clamp(7rem, 14vw, 11rem); color: #326d58; }
-.home-section { padding: 4.6rem 0 4.2rem; }
+.home-section { display: flow-root; padding: 4.6rem 0 4.2rem; }
 .section-heading h2 {
   font-family: var(--serif);
   font-weight: 700;
@@ -274,6 +274,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 @media (max-width: 560px) {
   .home-shell { padding: 1rem 1rem 0; }
+  .hero-copy, .topic-card { overflow-wrap: anywhere; }
+  .greedy-nav .site-title { min-width: 0; margin-inline-end: .5rem; }
+  .greedy-nav .site-subtitle { white-space: normal; }
+  .home-section .pagination li a { padding: .5em .8em; }
   .hero-copy h1 { font-size: clamp(2.5rem, 12vw, 3.3rem); }
   .hero-description { font-size: .9rem; }
   .post-row { grid-template-columns: 54px minmax(0, 1fr) 16px; gap: .65rem; padding: 1.25rem .1rem; }
@@ -341,6 +345,7 @@ pre .clipboard-copy-button.copy-failed { color: #ff9999; opacity: 1; }
   border: 0;
   background: transparent;
   transform-origin: bottom right;
+  touch-action: pan-y pinch-zoom;
   opacity: 0;
   pointer-events: none;
 }

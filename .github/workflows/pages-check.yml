@@ -71,6 +71,9 @@ jobs:
              assert page.locator('#shizuku-frame').count()==1
              return page.frame(url='**/widget.html')
             fr=ready()
+            def widths():
+             print('QA viewport',page.evaluate('''()=>[innerWidth,document.documentElement.clientWidth,visualViewport.width,visualViewport.scale, Array.from(document.body.querySelectorAll('*')).filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+1).slice(0,10).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right])]'''))
+            widths()
             print('QA',mode,'ready',fr.locator("canvas").count(),'files',len([k for k in req if k.endswith(('.mtn','.mp3'))]),'duplicates',[(k,n) for k,n in req.items() if n>1 and k.endswith(('.mtn','.mp3'))])
             box=page.locator('#shizuku-frame').bounding_box()
             press=page.touchscreen.tap if mode=='Pixel 5' else page.mouse.click
@@ -86,8 +89,11 @@ jobs:
             assert len(taps)==8 and taps[0]=='head' and taps[-1]=='body' and sounds==motions and sounds
             assert all(n not in sounds[max(0,i-3):i] for i,n in enumerate(sounds))
             button=page.locator('#kanban-toggle')
+            widths()
             print('QA Button',button.bounding_box(), 'frame',box, 'style',button.evaluate("(el)=>[getComputedStyle(el).zIndex,getComputedStyle(el).position]"))
-            button.click()
+            print('QA under button',button.evaluate('el=>{let r=el.getBoundingClientRect();return document.elementFromPoint(r.x+14,r.y+21)?.id}'))
+            if mode=='Pixel 5': button.tap()
+            else: button.click()
             assert page.locator('#shizuku-frame').count()==0
             page.reload()
             assert button.inner_text()=='显示'
@@ -130,3 +136,23 @@ jobs:
             page.close()
            b.close()
           PY
+
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e
+        with:
+          ruby-version: '3.3'
+          bundler: '2.6.9'
+      - name: Resolve the local preview dependencies for Linux and Windows
+        run: |
+          bundle lock --add-platform x86_64-linux x64-mingw-ucrt
+          echo BEGIN_LOCK
+          base64 Gemfile.lock
+          echo END_LOCK
+          bundle install --jobs 4
+          bundle exec jekyll build
